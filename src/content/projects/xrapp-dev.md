@@ -6,6 +6,8 @@ timeframe: In development
 stack: [Next.js, PostgreSQL, Drizzle ORM, Supabase Auth, Stripe, Node.js, Express, Docker, Unity 3D, Meta Quest]
 summary: Multi-tenant VR training platform where the organisation is the tenant - entitlement, assignment, and attempt are modelled apart so training history survives roster and catalogue changes.
 outcome: A nine-table PostgreSQL model behind a Next.js admin, Stripe billing scoped to the team rather than the user, and a separate containerised service bridging progress back to the customer's LMS.
+kind: VR training platform
+coverText: The organisation is the tenant
 order: 9
 ---
 
@@ -21,9 +23,9 @@ The platform side of xrapp.dev: a Next.js admin application over PostgreSQL, wit
   <picture>
     <source type="image/avif" srcset="/images/projects/xrapp-dev-card-800.avif 800w, /images/projects/xrapp-dev-card-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 760px" />
     <source type="image/webp" srcset="/images/projects/xrapp-dev-card-800.webp 800w, /images/projects/xrapp-dev-card-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 760px" />
-    <img src="/images/projects/xrapp-dev-card-800.webp" alt="System diagram of an instructor-led VR training session: six headset nodes around one authoritative session hub, beside an analytics bar chart" loading="lazy" width="1600" height="900" />
+    <img src="/images/projects/xrapp-dev-card-800.webp" alt="Data model diagram: one organisation at the top, with three columns of separate records beneath it" loading="lazy" width="1600" height="900" />
   </picture>
-  <figcaption>In active development and not yet publicly released - this shows the session architecture rather than the product UI.</figcaption>
+  <figcaption>In active development and not yet publicly released - this shows the shape of the data model rather than the product UI.</figcaption>
 </figure>
 
 ## The team is the tenant

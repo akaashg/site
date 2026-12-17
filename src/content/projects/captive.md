@@ -6,6 +6,8 @@ timeframe: Level Up Circle Beginner Jam #1
 stack: [Unity, Event-Driven Architecture, Finite State Machines, Blender, Asset Store]
 summary: Roguelite stealth-puzzle game about escaping a factory by linking hot and cold generators while avoiding guards.
 outcome: Uses reusable event-driven puzzle systems and raycast-based enemy field of vision.
+kind: Game jam, stealth puzzle
+cover: /images/projects/captive-shot-1
 order: 17
 ---
 

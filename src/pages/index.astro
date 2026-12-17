@@ -1,158 +1,347 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import SpaceHero from '../components/SpaceHero.astro';
+import ProjectIndex from '../components/ProjectIndex.astro';
+import { FLAGSHIPS, publishedProjects } from '../lib/projects';
+import '../styles/home.css';
 
-const allProjects = await getCollection('projects', ({ data }) => !data.draft);
-const featured = allProjects.sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const CAL_URL = 'https://cal.com/akaash-garg-xvijkt/hi';
+const SHOTS = '/images/projects/factory-digital-twin-shot';
+
+const others = (await publishedProjects()).filter((project) => !FLAGSHIPS.includes(project.slug));
+
+/* The ten scenarios of the Factory Twin commissioning suite, as the app names them. */
+const tests = [
+  'Normal run',
+  'Stuck gate sensor',
+  'Part dropped',
+  'Arm not ready',
+  'CNC fault',
+  'PLC link lost',
+  'Person in the robot zone',
+  'Zone left without a reset',
+  'Start with the lock on is refused',
+  'Worker walks into the robot zone',
+];
+
+/* Which agency registered each of the eight example buyers. */
+const buyers = [...'ABAABABA'];
+
+/* Each line of work, and where to see it. `open` is a project in the list below. */
+const proof = [
+  { name: 'Multiplayer and real-time state', links: [{ label: 'VR arena', href: '#arena' }, { label: 'Photon Enemy AI', open: 'photon-enemy-ai' }] },
+  { name: 'Backend and multi-tenant platforms', links: [{ label: 'Property Explorer', href: '#property' }, { label: 'xrapp.dev', open: 'xrapp-dev' }] },
+  { name: 'Digital twins and simulation', links: [{ label: 'Factory Digital Twin', href: '#twin' }, { label: 'SpatialAI Homes', href: '#homes' }] },
+  { name: 'VR and AR applications', links: [{ label: 'CollaboratAR', open: 'ar-design-review-platform' }, { label: 'Big Cash Poker VR', open: 'big-cash-poker-vr' }] },
+  { name: 'Guardrails for AI coding agents', links: [{ label: 'Unity Kit', open: 'claude-code-unity-kit' }] },
+];
 ---
 
 <BaseLayout
   title="Akaash Garg"
   description="Full-stack systems architect. 17+ years designing real-time distributed systems — authoritative multiplayer, offline-first data pipelines, PostgreSQL and Node backends, and Unity clients that hold a 13.9ms frame budget."
 >
-  <!-- overflow-x-clip contains the decorative glow below, which sits -right-8
-       outside the card and otherwise forces a horizontal scrollbar at ~1024px.
-       `clip` (not `hidden`) avoids creating a scroll container. -->
-  <section class="mx-auto max-w-6xl overflow-x-clip px-6 py-16 sm:py-24">
-    <div class="grid gap-12 lg:grid-cols-[1.4fr_420px] lg:items-center">
-     <div class="space-y-8 scroll-reveal" data-animate>
-        <p class="font-mono text-xs uppercase tracking-[0.32em] text-signal">Full-stack systems architect · 2 Dude Studios</p>
-        <h1 class="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-tight text-paper sm:text-6xl">
-          I build real-time systems end to end.
-        </h1>
-        <p class="max-w-2xl text-lg leading-8 text-muted">
-          I founded 2 Dude Studios and lead a 6-person team. The current work: a multi-tenant sales platform for real-estate builders, a venue-scale VR arena, and a factory digital twin that commissions a real PLC. The server, the data and the client, designed and built by the same people.
+  <!-- On wide screens the hero is held for a moment while the camera pushes in. -->
+  <div class="push" id="top">
+    <section class="hero">
+      <div class="hero__panel">
+        <h1>I build <span class="nb">real-time</span> systems end to end.</h1>
+        <p>
+          I founded 2 Dude Studios and lead a six-person team. We design and build the server, the data and the client
+          ourselves.
         </p>
+        <div class="acts">
+          <a class="btn btn--accent" href="#arena">See the projects</a>
+          <a class="btn" href={CAL_URL}>Book an intro call</a>
+        </div>
+      </div>
+      <picture>
+        <source type="image/avif" srcset={`${SHOTS}-1-800.avif 800w, ${SHOTS}-1-1600.avif 1600w`} sizes="(max-width: 900px) 142vw, 100vw" />
+        <img
+          src={`${SHOTS}-1-1600.webp`}
+          srcset={`${SHOTS}-1-800.webp 800w, ${SHOTS}-1-1600.webp 1600w`}
+          sizes="(max-width: 900px) 142vw, 100vw"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          alt="A simulated factory cell: a robot arm inside a red floor marking moves red parts between two conveyors beside a CNC machine, watched by a worker in a hard hat"
+        />
+      </picture>
+      <a class="hero__what" href="#twin">Test this factory cell yourself <i aria-hidden="true"></i></a>
+    </section>
+  </div>
 
-        <div class="grid gap-4 sm:grid-cols-2 xl:max-w-2xl">
-         <div class="panel p-5 scroll-reveal" data-animate data-animate-delay="120">
-            <p class="text-xs uppercase tracking-[0.28em] text-muted">Teams</p>
-            <p class="mt-3 text-lg font-semibold text-paper">Product teams, studios, and enterprises</p>
-          </div>
-         <div class="panel p-5 scroll-reveal" data-animate data-animate-delay="180">
-            <p class="text-xs uppercase tracking-[0.28em] text-muted">Focus</p>
-            <p class="mt-3 text-lg font-semibold text-paper">Distributed architecture, real-time sync, and platform engineering</p>
+  <section class="arena dark-band" id="arena" aria-labelledby="arena-h">
+    <div class="wrap arena__grid">
+      <div class="arena__text">
+        <div>
+          <h2 id="arena-h" class="rise"><span>Eight headsets, one real floor</span></h2>
+          <p class="lede">
+            In my free-roam VR arena, players share a printed mat. Until a headset is calibrated, it has the room in the
+            wrong place. Drag the dashed outline onto the mat to fix this one.
+          </p>
+        </div>
+        <div class="side">
+          <dl class="off">
+            <dd id="off-d">1.90 m</dd><dt>out of position</dt>
+            <dd id="off-a">24°</dd><dt>out of heading</dt>
+          </dl>
+          <p class="arena__say" id="arena-say" role="status">This headset draws all eight players where nobody is standing.</p>
+          <div class="acts">
+            <button class="btn btn--accent" type="button" id="solve">Line it up for me</button>
+            <button class="btn" type="button" id="turn-l">Turn left</button>
+            <button class="btn" type="button" id="turn-r">Turn right</button>
           </div>
         </div>
-
-        <div class="flex flex-wrap gap-4">
-          <a
-            href="/projects/"
-           class="rounded-full bg-signal px-6 py-3 text-sm font-semibold text-paper no-underline shadow-lg shadow-signal/10 transition hover:bg-signal-dark hover:text-paper scroll-reveal"
-           data-animate
-           data-animate-delay="240"
-         >
-           See the work
-         </a>
-         <a
-           href="/contact/"
-           class="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-paper no-underline transition hover:border-signal scroll-reveal"
-           data-animate
-           data-animate-delay="300"
-         >
-           Get in touch
-         </a>
-       </div>
-     </div>
-
-     <div class="relative scroll-reveal" data-animate data-animate-delay="140">
-       <div class="glass-card p-8">
-         <SpaceHero size={340} />
-       </div>
-       <div class="pointer-events-none absolute -right-8 -bottom-8 hidden rounded-full bg-signal/15 blur-3xl md:block h-24 w-24"></div>
-     </div>
-   </div>
+        <p class="arena__more"><a class="link" href="/projects/free-roam-vr-arena/">Read the arena case study</a></p>
+      </div>
+      <svg
+        class="mat"
+        id="mat"
+        role="group"
+        viewBox="-690 -490 1490 950"
+        aria-label="Plan of the 7.2 by 12.2 metre arena mat with eight numbered player squares"
+      ></svg>
+    </div>
   </section>
 
-  <section class="mx-auto max-w-5xl px-6 pb-20">
-   <div class="glass-card p-6 md:p-8 scroll-reveal" data-animate data-animate-delay="80">
-     <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-       <div>
-         <p class="text-xs uppercase tracking-[0.3em] text-signal">Expertise</p>
-         <h2 class="mt-3 text-2xl font-semibold text-paper">Real-time architecture, AI-native delivery, and technical leadership.</h2>
-       </div>
-       <a
-         href="/contact/"
-         class="inline-flex rounded-full bg-signal px-5 py-3 text-sm font-semibold text-paper shadow-lg shadow-signal/15 transition hover:bg-signal/90 hover:text-paper"
-       >
-         Let’s talk
-       </a>
-     </div>
-     <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-       {[
-         'Multi-tenant SaaS platforms',
-         'Digital twins & industrial simulation',
-         'Agentic engineering',
-         'Agent guardrails & verification gates',
-         'Context engineering',
-         'Technical leadership',
-         'Architecture & code review',
-       ].map((item, index) => (
-         <div class="rounded-3xl border border-white/10 bg-white/5 px-4 py-4 scroll-reveal" data-animate data-animate-delay={index * 70 + 100}>
-           <p class="text-sm font-medium text-paper">{item}</p>
-         </div>
-       ))}
-     </div>
-   </div>
+  <section class="twin bug" id="twin" aria-labelledby="twin-h">
+    <div class="wrap">
+      <div class="twin__top">
+        <h2 id="twin-h" class="rise"><span>Find the PLC bug before the factory does</span></h2>
+        <p class="lede">
+          This line runs the infeed conveyor in my Factory Digital Twin. The planted bug restarts the belt before the
+          robot arm has left the gate.
+        </p>
+      </div>
+      <div class="code" id="code">infeed_run := state = FEEDING<span class="clause">&#32;<mark>OR (state = TRANSFERRING AND ack_seen)</mark></span>;</div>
+      <svg class="belt" id="belt" aria-hidden="true"></svg>
+      <div class="twin__grid">
+        <div class="shots" id="shots">
+          <img
+            class="on"
+            data-s="idle"
+            src={`${SHOTS}-6-1600.webp`}
+            srcset={`${SHOTS}-6-800.webp 800w, ${SHOTS}-6-1600.webp 1200w`}
+            sizes="(max-width: 1100px) 100vw, 864px"
+            width="1200"
+            height="675"
+            loading="lazy"
+            alt="Two workers stand by the cell while the zones around the robot arm light up"
+          />
+          <img
+            data-s="fail"
+            src={`${SHOTS}-4-1600.webp`}
+            srcset={`${SHOTS}-4-800.webp 800w, ${SHOTS}-4-1600.webp 1200w`}
+            sizes="(max-width: 1100px) 100vw, 864px"
+            width="1200"
+            height="675"
+            fetchpriority="low"
+            alt="The twin reports test 1 failed at 1.4 seconds, with a part knocked off the belt"
+          />
+          <img
+            data-s="pass"
+            src={`${SHOTS}-5-1600.webp`}
+            srcset={`${SHOTS}-5-800.webp 800w, ${SHOTS}-5-1600.webp 1200w`}
+            sizes="(max-width: 1100px) 100vw, 864px"
+            width="1200"
+            height="675"
+            fetchpriority="low"
+            alt="The twin reports all ten tests and all 68 checks passed"
+          />
+        </div>
+        <div class="bench">
+          <label class="switch">Planted bug <input type="checkbox" role="switch" id="bug" checked autocomplete="off" /></label>
+          <ol class="tests" id="tests">
+            {tests.map((name) => <li><span>{name}</span><b></b></li>)}
+          </ol>
+          <button class="btn btn--ink" type="button" id="run">Run the tests</button>
+        </div>
+      </div>
+      <div class="twin__say">
+        <p id="twin-say" role="status">
+          Ten tests from the project’s commissioning suite. Results replay the recorded runs on a soft PLC.
+        </p>
+        <a class="link" href="/projects/factory-digital-twin/">Read the Factory Twin case study</a>
+      </div>
+    </div>
   </section>
 
-  <section class="mx-auto max-w-5xl px-6 pb-20">
-   <ul class="flex flex-wrap gap-3" aria-label="Core technical stack">
-     {
-       [
-         'C#',
-         'Unity 6',
-         'Photon Fusion 2',
-         'Node.js',
-         'PostgreSQL',
-         'React',
-         'Supabase',
-         'OpenXR',
-       ].map((item, index) => (
-         <li class="tag scroll-reveal" data-animate data-animate-delay={index * 70}>{item}</li>
-       ))
-     }
-   </ul>
+  <section class="homes" id="homes" aria-labelledby="homes-h">
+    <div class="homes__pin">
+      <div class="homes__view" id="homes-view">
+        <img
+          class="on"
+          src="/images/spatialai/unit-search.webp"
+          width="1600"
+          height="788"
+          fetchpriority="low"
+          alt="A 3D apartment building with each home coloured by availability, above filters for size, budget and bedrooms"
+        />
+        <img
+          src="/images/spatialai/unit-626.webp"
+          width="1600"
+          height="788"
+          fetchpriority="low"
+          alt="Unit 626 selected on the building, with its size, price, bedrooms and availability"
+        />
+        <video
+          data-src="/videos/spatialai-sun-study.mp4"
+          poster="/images/spatialai/sun-study-poster.webp"
+          muted
+          playsinline
+          preload="none"
+          aria-label="Shadows move across the site as the time of day changes"
+        ></video>
+        <video
+          data-src="/videos/spatialai-step-inside.mp4"
+          poster="/images/spatialai/step-inside-poster.webp"
+          muted
+          playsinline
+          preload="none"
+          aria-label="Looking around the kitchen and living room of one home in 360 degrees"
+        ></video>
+        <div class="player" id="player" hidden>
+          <button type="button" aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M6 3v18l15-9z"></path><path class="i-pause" d="M5 3h5v18H5zM14 3h5v18h-5z"></path></svg>
+          </button>
+          <input type="range" min="0" max="1000" value="0" aria-label="Position in the clip" autocomplete="off" />
+        </div>
+      </div>
+      <div class="wrap">
+        <fieldset>
+          <legend class="vh">Choose a view of the 3D explorer</legend>
+          <div class="who">
+            {
+              ['Find a home', 'Open unit 626', 'Move the sun', 'Step inside'].map((label, i) => (
+                <label>
+                  <input type="radio" name="homes" value={i} checked={i === 0} autocomplete="off" />
+                  {label}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <div class="homes__text">
+          <h2 id="homes-h" class="rise"><span>Tour homes that aren’t built yet</span></h2>
+          <div>
+            <p class="lede">
+              SpatialAI Homes is our product for homebuilders. Buyers explore the project in real-time 3D on a touch
+              table, an iPad, a VR headset or a browser link, with live availability on every home.
+            </p>
+            <a class="link" href="https://spatialai.homes/us">Visit SpatialAI Homes</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="mx-auto max-w-5xl px-6 pb-20">
-   <div class="flex items-baseline justify-between scroll-reveal" data-animate data-animate-delay="60">
-     <h2 class="text-xl font-semibold text-paper">What I am hired to own</h2>
-     <a href="/services/" class="inline-block py-2 text-sm font-semibold text-signal transition hover:text-signal/90">What I do &rarr;</a>
-   </div>
-   <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-     {
-       [
-         { name: 'Systems architecture & design', detail: 'Authority models, data flow, and the decisions that are expensive to reverse.' },
-         { name: 'Multiplayer & real-time systems', detail: 'Server-authoritative state, prediction, and holding the frame budget.' },
-         { name: 'Backend & platform engineering', detail: 'PostgreSQL schemas, Node APIs, and offline-first sync.' },
-         { name: 'XR application development', detail: 'VR and AR in Unity, shipped to standalone headsets and mobile.' },
-         { name: 'Enterprise XR training & simulation', detail: 'Digital twins, branching scenarios, and scored outcomes.' },
-         { name: 'Game development', detail: 'Unity games from prototype to Steam and mobile release.' },
-       ].map((service, index) => (
-         <a
-           href="/services/"
-           class="panel block p-5 no-underline transition hover:border-signal/40 scroll-reveal"
-           data-animate
-           data-animate-delay={index * 70 + 60}
-         >
-           <p class="text-base font-semibold text-paper">{service.name}</p>
-           <p class="mt-2 text-sm leading-6 text-muted">{service.detail}</p>
-         </a>
-       ))
-     }
-   </div>
+  <section class="px" id="property" aria-labelledby="px-h">
+    <div class="wrap px__grid">
+      <div>
+        <h2 id="px-h" class="rise"><span>Rival agencies share one database</span></h2>
+        <p class="lede">
+          Property Explorer is a separate platform, built for a client: the cloud side of an Unreal Engine 5 sales
+          gallery. A dozen agencies sell the same towers, and none may see another’s buyers.
+        </p>
+        <p class="lede">
+          PostgreSQL enforces that on every row, so the rule doesn’t depend on each query remembering it. The platform
+          has 336 automated tests and is in pre-launch.
+        </p>
+        <a class="link" href="/projects/property-explorer/">Read the Property Explorer case study</a>
+      </div>
+      <div>
+        <fieldset>
+          <legend>Who is asking for the buyer list?</legend>
+          <div class="who">
+            <label><input type="radio" name="who" value="A" checked autocomplete="off" />Agency A</label>
+            <label><input type="radio" name="who" value="B" autocomplete="off" />Agency B</label>
+            <label><input type="radio" name="who" value="" autocomplete="off" />No agency</label>
+          </div>
+        </fieldset>
+        <ul class="rows" id="rows">
+          {
+            buyers.map((agency, i) => (
+              <li data-o={agency} class:list={{ see: agency === 'A' }} style={`--i:${i}`}>
+                <span>Buyer {i + 1}</span>
+                <span>Agency {agency}</span>
+                <em>Not returned</em>
+              </li>
+            ))
+          }
+          <li class="scan" aria-hidden="true"></li>
+        </ul>
+        <output id="px-say">5 of 8 rows returned</output>
+      </div>
+    </div>
   </section>
 
-  <section class="mx-auto max-w-5xl px-6 pb-20">
-   <div class="flex items-baseline justify-between scroll-reveal" data-animate data-animate-delay="60">
-     <h2 class="text-xl font-semibold text-paper">Selected work</h2>
-     <a href="/projects/" class="inline-block py-2 text-sm font-semibold text-signal transition hover:text-signal/90">All projects &rarr;</a>
-   </div>
-   <div class="mt-6 grid gap-6 sm:grid-cols-2">
-     {featured.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
-   </div>
+  <section class="idx" id="projects" aria-labelledby="idx-h">
+    <div class="wrap">
+      <h2 id="idx-h" class="rise"><span>More projects</span></h2>
+      <ProjectIndex projects={others} first={6} />
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="wrap about__grid">
+      <div>
+        <h2 id="about-h" class="rise"><span>17 years in software, the last six in real time</span></h2>
+        <p class="lede">
+          I spent a decade on full-stack web and product work, then moved to standalone headsets, where every frame has
+          13.9 milliseconds.
+        </p>
+        <p class="lede">
+          I’ve shipped more than 65 products and led teams of up to eight. I work from Hyderabad with teams anywhere.
+        </p>
+      </div>
+      <ul class="proof ruled">
+        {
+          proof.map((line) => (
+            <li>
+              <strong>{line.name}</strong>
+              <span>
+                {line.links.map((link) =>
+                  'open' in link ? (
+                    <a class="link" href={`/projects/${link.open}/`} data-open={link.open}>{link.label}</a>
+                  ) : (
+                    <a class="link" href={link.href}>{link.label}</a>
+                  ),
+                )}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="close" id="contact" aria-labelledby="close-h">
+    <div class="wrap close__grid">
+      <div>
+        <h2 id="close-h" class="rise"><span>Hire me to design it and build it</span></h2>
+        <p>I’m available for hands-on contract work, remote, in your repository and your process.</p>
+        <div class="acts">
+          <a class="btn btn--ink" href={CAL_URL}>Book an intro call</a>
+          <a class="btn" href="/contact/#brief">Send a role description</a>
+        </div>
+      </div>
+      <div class="me">
+        <!-- The calibration ring from the arena mat. No cross ticks: around a person they read as a gun sight. -->
+        <svg class="me__ring" viewBox="-100 -100 200 200" aria-hidden="true">
+          <circle r="72" pathLength="1"></circle>
+        </svg>
+        <img
+          src="/images/profile-picture/akaash-garg-portrait-560.webp"
+          width="560"
+          height="846"
+          loading="lazy"
+          alt="Akaash Garg, smiling, arms folded, in a black polo shirt"
+        />
+      </div>
+    </div>
   </section>
 </BaseLayout>
+
+<script>
+  import '../scripts/home.js';
+</script>

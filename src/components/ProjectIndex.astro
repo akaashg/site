@@ -1,0 +1,95 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { shortTitle } from '../lib/projects';
+
+/**
+ * The project list: a ruled row per project that opens in place, with a
+ * preview beside it on wide screens. Behaviour is in scripts/project-index.js;
+ * without JavaScript every row is simply open.
+ */
+export interface Props {
+  projects: CollectionEntry<'projects'>[];
+  /** Show only this many at first, with a button for the rest. */
+  first?: number;
+}
+
+const { projects, first = projects.length } = Astro.props;
+
+const tiles = projects.map(({ data }) => ({
+  cover: data.cover,
+  fit: data.coverFit,
+  text: data.coverText ?? shortTitle(data.title),
+}));
+---
+
+<div class="idx__grid">
+  <div class="idx__list">
+    <div class="ruled">
+      {
+        projects.map(({ slug, data }, i) => (
+          <article class:list={['item', { 'item--rest': i >= first }]} id={`p-${slug}`}>
+            <h3>
+              <button type="button" aria-expanded="false" aria-controls={`b-${slug}`}>
+                <strong>{shortTitle(data.title)}</strong>
+                <span>{data.kind}</span>
+                <i aria-hidden="true" />
+              </button>
+            </h3>
+            <div class="item__body" id={`b-${slug}`}>
+              <div>
+                <div class="item__in">
+                  <div class="item__shot" aria-hidden="true">
+                    {tiles[i].cover ? (
+                      <div class:list={['tile', { 'tile--fit': tiles[i].fit }]}>
+                        <picture>
+                          <source type="image/avif" srcset={`${tiles[i].cover}-800.avif`} />
+                          <img src={`${tiles[i].cover}-800.webp`} alt="" loading="lazy" decoding="async" />
+                        </picture>
+                      </div>
+                    ) : (
+                      <div class="tile tile--says">{tiles[i].text}</div>
+                    )}
+                  </div>
+                  <p>{data.summary}</p>
+                  {data.outcome && <p class="soft">{data.outcome}</p>}
+                  <a class="link" href={`/projects/${slug}/`}>
+                    Read the {shortTitle(data.title)} case study
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <div class="idx__bar" aria-hidden="true"></div>
+    {
+      first < projects.length && (
+        <button type="button" class="btn idx__all">
+          Show all {projects.length} projects
+        </button>
+      )
+    }
+  </div>
+
+  <div class="peek" aria-hidden="true">
+    {
+      tiles.map((tile) =>
+        tile.cover ? (
+          <div class:list={['tile', { 'tile--fit': tile.fit }]}>
+            <picture>
+              <source type="image/avif" srcset={`${tile.cover}-800.avif 800w, ${tile.cover}-1600.avif 1600w`} sizes="620px" />
+              <img src={`${tile.cover}-800.webp`} alt="" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+        ) : (
+          <div class="tile tile--says">{tile.text}</div>
+        ),
+      )
+    }
+  </div>
+</div>
+
+<script>
+  import '../scripts/project-index.js';
+</script>

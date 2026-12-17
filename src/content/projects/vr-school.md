@@ -6,20 +6,21 @@ timeframe: Portfolio project
 stack: [Unity, Photon Networking, React, Three.js, Blender, VR SDK]
 summary: Cross-headset classroom prototype for shared, multi-user teaching - the same session running across Quest, HP, HTC, and Android so a school is not locked to one vendor.
 outcome: Multi-user sessions, a shared whiteboard, and hand-tracked interaction running across four device families from one Unity codebase.
+kind: Classroom prototype
+cover: /images/projects/vr-school-shot-1
 order: 11
 ---
 
 Remote and hybrid classrooms lose the parts of in-person teaching that are hardest to replace — a teacher walking a 3D model, students collaborating around the same object — unless the virtual classroom actually puts everyone in the same shared space instead of on a grid of video tiles.
 
-<div class="my-8 overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/20 shadow-[0_24px_80px_rgba(15,23,42,0.25)]">
-  <div class="aspect-video w-full">
+<div class="video-frame">
+  <div>
     <iframe
       src="https://www.youtube-nocookie.com/embed/TrSPepYXo4A?rel=0&modestbranding=1"
       title="VR School demo video"
       loading="lazy"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       allowfullscreen
-      class="h-full w-full"
     ></iframe>
   </div>
 </div>

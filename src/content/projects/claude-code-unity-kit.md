@@ -9,6 +9,8 @@ outcome: Published MIT at v0.2.0. The decision the rest rests on - "not checked"
 liveUrl: https://github.com/akaashg/claude-code-unity-kit
 liveLabel: View on GitHub
 availability: MIT licensed, v0.2.0, installable from a public marketplace. Requires Claude Code and Unity 6.
+kind: Open-source plugin
+coverText: “Not checked” is not “passed”
 order: 4
 ---
 

@@ -67,195 +67,147 @@ if (unfilled.length > 0) {
   title="Contact"
   description="Talk to Akaash Garg about a contract or permanent role — real-time and distributed systems, backend and platform work, and Unity VR/AR. Book an intro call or send a role description."
 >
-  <section class="mx-auto max-w-5xl px-6 py-16 sm:py-24">
-    <div class="space-y-6 scroll-reveal" data-animate>
-      <p class="font-mono text-xs uppercase tracking-[0.28em] text-signal">Contact</p>
-      <h1 class="text-4xl font-semibold leading-[1.05] tracking-tight text-paper sm:text-5xl">
-        Let’s talk about the role.
-      </h1>
-      <p class="max-w-prose text-base leading-8 text-muted sm:text-lg">
-        I work with engineering leads and product teams as a hands-on senior contractor — remote,
-        inside your repository and your process. Book a call, or send the role description and I will
-        reply with whether it is a fit.
+  <div class="page wrap">
+    <header class="page__top">
+      <h1>Let’s talk about the role</h1>
+      <p class="lede">
+        I work with engineering leads and product teams as a hands-on senior contractor — remote, inside your repository
+        and your process. Book a call, or send the role description and I will reply with whether it is a fit.
       </p>
-      <div class="flex flex-wrap gap-4 pt-2">
-        <a
-          href={CAL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-full bg-signal px-6 py-3 text-sm font-semibold text-paper no-underline shadow-lg shadow-signal/15 transition hover:bg-signal-dark hover:text-paper"
-        >
-          Book an intro call
-        </a>
-        <a
-          href={`mailto:${EMAIL}`}
-          class="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-paper no-underline transition hover:border-signal"
-        >
-          Email me directly
-        </a>
+      <div class="acts">
+        <a class="btn btn--accent" href={CAL_URL} target="_blank" rel="noopener noreferrer">Book an intro call</a>
+        <a class="btn" href={`mailto:${EMAIL}`}>Email me directly</a>
       </div>
-    </div>
+    </header>
 
-    <div class="mt-12 grid gap-8 lg:grid-cols-[1fr_320px]">
-      <div id="brief" class="glass-card scroll-mt-24 p-8 scroll-reveal" data-animate>
-        <h2 class="text-2xl font-semibold text-paper">Send a role description</h2>
-        <p class="mt-3 text-sm leading-7 text-muted">
-          The more of this you fill in, the more useful my first reply is. Nothing here is required
-          except your email and the description itself.
+    <div class="contact__grid">
+      <section id="brief" class="brief" aria-labelledby="brief-h">
+        <h2 id="brief-h">Send a role description</h2>
+        <p class="soft">
+          The more of this you fill in, the more useful my first reply is. Nothing here is required except your email and
+          the description itself.
         </p>
 
-        <form
-          class="mt-8 space-y-5"
-          data-brief-form
-          data-brief-email={EMAIL}
-          action={FORM_ENDPOINT}
-          method="post"
-        >
-          <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
-          <input type="hidden" name="from_name" value="akaashgarg.com role enquiry" />
-          <input type="hidden" name="subject" value="Role enquiry" data-brief-subject />
-
-          {/* Web3Forms discards any submission where this stays filled. */}
-          <label class="brief-honeypot">
-            Leave this field empty
-            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
-          </label>
-
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label class="form-label" for="name">Name</label>
-              <input class="form-field" id="name" name="name" type="text" autocomplete="name" />
-            </div>
-            <div>
-              <label class="form-label" for="email">Email <span class="text-signal">*</span></label>
-              <input class="form-field" id="email" name="email" type="email" autocomplete="email" required />
-            </div>
-          </div>
-
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label class="form-label" for="company">Company</label>
-              <input class="form-field" id="company" name="company" type="text" autocomplete="organization" />
-            </div>
-            <div>
-              <label class="form-label" for="engagement">What you are hiring for</label>
-              <select class="form-field" id="engagement" name="engagement">
-                {engagementOptions.map((option) => <option value={option}>{option}</option>)}
-              </select>
-            </div>
-          </div>
-
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label class="form-label" for="platform">Stack / platform</label>
-              <input
-                class="form-field"
-                id="platform"
-                name="platform"
-                type="text"
-                placeholder="Node + Postgres, Unity, Quest 3, iOS/Android…"
-              />
-            </div>
-            <div>
-              <label class="form-label" for="timeline">Timeline</label>
-              <select class="form-field" id="timeline" name="timeline">
-                {timelineOptions.map((option) => <option value={option}>{option}</option>)}
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="form-label" for="message">What is the role, and what does the team need? <span class="text-signal">*</span></label>
-            <textarea class="form-field min-h-[9rem]" id="message" name="message" rows="6" required></textarea>
-          </div>
-
-          <button
-            type="submit"
-            class="rounded-full bg-signal px-6 py-3 text-sm font-semibold text-paper shadow-lg shadow-signal/15 transition hover:bg-signal-dark disabled:cursor-not-allowed disabled:opacity-60"
-            data-brief-submit
-          >
-            Send
-          </button>
-
-          <p class="text-xs leading-6 text-muted" data-brief-note>
-            Sent straight to my inbox. I reply within two business days.
-          </p>
-
-          <p class="brief-status" role="status" aria-live="polite" data-brief-status hidden></p>
-        </form>
-      </div>
-
-      <div class="space-y-6">
-        <div class="panel p-8 scroll-reveal" data-animate data-animate-delay="80">
-          <h2 class="text-lg font-semibold text-paper">Availability</h2>
-          <dl class="mt-6 space-y-5 text-sm leading-7 text-muted">
-            <div>
-              <dt class="font-medium text-paper">Status</dt>
-              <dd>Available for contract work.</dd>
-            </div>
-            {filled(availability.capacity) && (
-              <div>
-                <dt class="font-medium text-paper">Capacity</dt>
-                <dd>{availability.capacity}</dd>
-              </div>
-            )}
-            {filled(availability.overlap) && (
-              <div>
-                <dt class="font-medium text-paper">Overlap</dt>
-                <dd>{availability.overlap}</dd>
-              </div>
-            )}
-            {filled(availability.earliestStart) && (
-              <div>
-                <dt class="font-medium text-paper">Earliest start</dt>
-                <dd>{availability.earliestStart}</dd>
-              </div>
-            )}
-            <div>
-              <dt class="font-medium text-paper">Based in</dt>
-              <dd>Hyderabad, India (IST) — remote worldwide, with overlap for EU and US calls.</dd>
-            </div>
-            <div>
-              <dt class="font-medium text-paper">Worked with teams in</dt>
-              <dd>India, the United States, and the United Kingdom.</dd>
-            </div>
-            <div>
-              <dt class="font-medium text-paper">Open to</dt>
-              <dd>Full-time and part-time contracts, permanent roles, and short architecture engagements.</dd>
-            </div>
-            <div>
-              <dt class="font-medium text-paper">Languages</dt>
-              <dd>English, Hindi.</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="panel p-8 scroll-reveal" data-animate data-animate-delay="140">
-          <h2 class="text-lg font-semibold text-paper">Direct</h2>
-          <ul class="mt-4 space-y-2 font-mono text-sm text-muted">
-            <li><a href={`mailto:${EMAIL}`} class="inline-block py-1.5 text-muted transition hover:text-signal">{EMAIL}</a></li>
-            <li><a href="https://www.linkedin.com/in/akaashgarg/" class="inline-block py-1.5 text-muted transition hover:text-signal" rel="me">linkedin.com/in/akaashgarg</a></li>
-            <li><a href="https://2dudestudios.com/" class="inline-block py-1.5 text-muted transition hover:text-signal">2dudestudios.com</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="mt-12 rounded-[2rem] border border-white/10 bg-white/5 p-8 scroll-reveal" data-animate>
-      <h2 class="text-xl font-semibold text-paper">Ongoing contract work</h2>
-      <p class="mt-4 max-w-prose text-base leading-8 text-muted">
-        Most of my work is continuous rather than one-off: embedded in a team for months at a time,
-        owning system design, authoritative multiplayer, backend and data work, and hands-on Unity.
-        The case studies on this site came out of exactly that arrangement.
-      </p>
-      <a
-        href="/services/"
-        class="mt-6 inline-flex rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-paper no-underline transition hover:border-signal"
+      <form
+        class="form"
+        data-brief-form
+        data-brief-email={EMAIL}
+        action={FORM_ENDPOINT}
+        method="post"
       >
-        See how I work with teams
-      </a>
+        <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+        <input type="hidden" name="from_name" value="akaashgarg.com role enquiry" />
+        <input type="hidden" name="subject" value="Role enquiry" data-brief-subject />
+
+        {/* Web3Forms discards any submission where this stays filled. */}
+        <label class="brief-honeypot">
+          Leave this field empty
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+        </label>
+
+        <div class="pair">
+          <div>
+            <label class="form-label" for="name">Name</label>
+            <input class="form-field" id="name" name="name" type="text" autocomplete="name" />
+          </div>
+          <div>
+            <label class="form-label" for="email">Email <span class="req">(required)</span></label>
+            <input class="form-field" id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="pair">
+          <div>
+            <label class="form-label" for="company">Company</label>
+            <input class="form-field" id="company" name="company" type="text" autocomplete="organization" />
+          </div>
+          <div>
+            <label class="form-label" for="engagement">What you are hiring for</label>
+            <select class="form-field" id="engagement" name="engagement">
+              {engagementOptions.map((option) => <option value={option}>{option}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div>
+            <label class="form-label" for="platform">Stack / platform</label>
+            <input
+              class="form-field"
+              id="platform"
+              name="platform"
+              type="text"
+              placeholder="Node + Postgres, Unity, Quest 3, iOS/Android…"
+            />
+          </div>
+          <div>
+            <label class="form-label" for="timeline">Timeline</label>
+            <select class="form-field" id="timeline" name="timeline">
+              {timelineOptions.map((option) => <option value={option}>{option}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label" for="message">What is the role, and what does the team need? <span class="req">(required)</span></label>
+          <textarea class="form-field" id="message" name="message" rows="6" required></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn--ink"
+          data-brief-submit
+        >
+          Send
+        </button>
+
+        <p class="soft" data-brief-note>
+          Sent straight to my inbox. I reply within two business days.
+        </p>
+
+        <p class="brief-status" role="status" aria-live="polite" data-brief-status hidden></p>
+      </form>
+      </section>
+
+      <aside aria-labelledby="avail-h">
+        <h2 id="avail-h" class="aside-h">Availability</h2>
+        <dl class="ruled side">
+          <div><dt>Status</dt><dd>Available for contract work.</dd></div>
+          {filled(availability.capacity) && <div><dt>Capacity</dt><dd>{availability.capacity}</dd></div>}
+          {filled(availability.overlap) && <div><dt>Overlap</dt><dd>{availability.overlap}</dd></div>}
+          {filled(availability.earliestStart) && <div><dt>Earliest start</dt><dd>{availability.earliestStart}</dd></div>}
+          <div>
+            <dt>Based in</dt>
+            <dd>Hyderabad, India (IST) — remote worldwide, with overlap for EU and US calls.</dd>
+          </div>
+          <div><dt>Worked with teams in</dt><dd>India, the United States, and the United Kingdom.</dd></div>
+          <div>
+            <dt>Open to</dt>
+            <dd>Full-time and part-time contracts, permanent roles, and short architecture engagements.</dd>
+          </div>
+          <div><dt>Languages</dt><dd>English, Hindi.</dd></div>
+          <div>
+            <dt>Direct</dt>
+            <dd class="direct">
+              <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <a class="link" href="https://www.linkedin.com/in/akaashgarg/" rel="me">LinkedIn</a>
+              <a class="link" href="https://2dudestudios.com/">2 Dude Studios</a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
     </div>
-  </section>
+
+    <section class="block" aria-labelledby="ongoing-h">
+      <h2 id="ongoing-h" class="rise"><span>Ongoing contract work</span></h2>
+      <p class="lede">
+        Most of my work is continuous rather than one-off: embedded in a team for months at a time, owning system design,
+        authoritative multiplayer, backend and data work, and hands-on Unity. The case studies on this site came out of
+        exactly that arrangement.
+      </p>
+      <div class="acts"><a class="btn" href="/services/">See how I work with teams</a></div>
+    </section>
+  </div>
 </BaseLayout>
 
 <script is:inline>
@@ -339,39 +291,111 @@ if (unfilled.length > 0) {
 </script>
 
 <style>
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 72px;
+    align-items: start;
+    margin-top: 72px;
+  }
+
+  .brief {
+    background: var(--panel);
+    padding: 40px;
+  }
+
+  .brief h2,
+  .aside-h {
+    font-size: 30px;
+  }
+
+  .brief h2 + p {
+    margin-top: 12px;
+    max-width: 60ch;
+  }
+
+  .form {
+    display: grid;
+    gap: 22px;
+    margin-top: 30px;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
   .form-label {
     display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #94a3b8;
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 17px;
+  }
+
+  .req {
+    font-weight: 400;
+    color: var(--soft);
   }
 
   .form-field {
     width: 100%;
-    border-radius: 0.9rem;
-    border: 1px solid rgb(255 255 255 / 0.1);
-    background: rgb(11 17 32 / 0.9);
-    padding: 0.7rem 0.9rem;
-    color: #eff1ff;
+    min-height: 50px;
+    padding: 12px 14px 8px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: #fff;
+    color: var(--ink);
     /* Must stay >= 16px: iOS Safari zooms the page when focusing a smaller field. */
-    font-size: 1rem;
-    transition: border-color 160ms ease, background 160ms ease;
+    font: inherit;
+    font-size: 17px;
+    transition: box-shadow 0.18s var(--ease);
   }
 
-  .form-field::placeholder { color: rgb(148 163 184 / 0.7); }
+  .form-field::placeholder {
+    color: #5d6d7e;
+  }
 
-  .form-field:hover { border-color: rgb(255 255 255 / 0.2); }
+  .form-field:hover {
+    box-shadow: inset 0 -4px 0 var(--line);
+  }
 
   .form-field:focus {
-    border-color: #7c3aed;
-    background: rgb(11 17 32 / 1);
     outline: none;
+    box-shadow: inset 0 -5px 0 var(--accent), 0 0 0 3px var(--accent);
   }
 
-  /* The native dropdown list needs a dark palette too. */
-  .form-field option { background: #0b1120; color: #eff1ff; }
+  .form .btn {
+    justify-self: start;
+    min-width: 180px;
+  }
+
+  .aside-h {
+    margin-bottom: 18px;
+  }
+
+  .side > div {
+    padding: 14px 0 11px;
+  }
+
+  .side dt {
+    color: var(--soft);
+    font-size: 15px;
+  }
+
+  .side dd {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .direct {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+    padding-top: 6px;
+    overflow-wrap: anywhere;
+  }
 
   /* Honeypot: off-screen rather than display:none, which some bots detect. */
   .brief-honeypot {
@@ -383,26 +407,51 @@ if (unfilled.length > 0) {
   }
 
   .brief-status {
-    margin-top: 0.25rem;
-    border-radius: 0.9rem;
-    border: 1px solid rgb(255 255 255 / 0.1);
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: #94a3b8;
+    padding: 14px 18px 10px;
+    border-left: 8px solid var(--line);
+    background: #fff;
   }
 
   .brief-status[data-state='ok'] {
-    border-color: rgb(74 222 128 / 0.35);
-    background: rgb(74 222 128 / 0.08);
-    color: #bbf7d0;
+    border-color: var(--pass);
+    color: var(--pass);
+    font-weight: 700;
   }
 
   .brief-status[data-state='error'] {
-    border-color: rgb(248 113 113 / 0.4);
-    background: rgb(248 113 113 / 0.08);
-    color: #fecaca;
+    border-color: var(--fail);
+    color: var(--fail);
+    font-weight: 600;
   }
 
-  .brief-status a { color: inherit; }
+  .brief-status :global(a) {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1000px) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 56px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .contact__grid {
+      margin-top: 48px;
+    }
+
+    .brief {
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 32px var(--gutter);
+    }
+
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form .btn {
+      width: 100%;
+    }
+  }
 </style>

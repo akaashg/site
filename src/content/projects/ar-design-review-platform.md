@@ -6,6 +6,8 @@ timeframe: Jan 2022 - Dec 2022
 stack: [Unity, AR Foundation, Mirror Networking, Master Server Toolkit, Draco mesh compression, iOS, Android]
 summary: Enterprise AR design review across geographies, where the engineering problem was holding 8K scanned-material fidelity on a phone - a virtual sample nobody trusts replaces nothing.
 outcome: Led a 5-person team across iOS and Android; the capture-to-runtime pipeline held 8K source detail on mobile, and the workflow cut clients' physical-sampling and travel costs by 40%.
+kind: Multi-user AR review
+cover: /images/projects/ar-design-review-platform-shot-1
 order: 5
 ---
 

@@ -6,6 +6,9 @@ timeframe: Portfolio project
 stack: [Unity, AR Foundation, ARCore, ARKit, Blender]
 summary: AR retail proof of concept that lets customers place furniture or electronics in their own space before purchase.
 outcome: Demonstrates plane-tracked product placement for furniture and electronics retail.
+kind: Proof of concept
+cover: /images/projects/retail-ar-shot-1
+coverFit: true
 order: 10
 ---
 

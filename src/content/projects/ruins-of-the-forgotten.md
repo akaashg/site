@@ -9,6 +9,8 @@ outcome: Public Steam demo available; planned Early Access iteration cycle is 4-
 liveUrl: https://store.steampowered.com/app/2726410/Ruins_of_the_Forgotten__A_Wild_Survival/
 liveLabel: Play the Steam demo
 availability: Public demo live on Steam. Early Access planned Q3 2026.
+kind: Survival horror on Steam
+cover: /images/projects/ruins-of-the-forgotten-shot-1
 order: 8
 ---
 

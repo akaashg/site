@@ -9,6 +9,9 @@ outcome: A ten-test commissioning suite catches a planted interlock bug 1.4 seco
 liveUrl: https://github.com/2-Dude-Studios/factory-twin-starter
 liveLabel: View on GitHub
 availability: Open source under MIT. Fire-safety training in VR is being built now.
+kind: Factory digital twin
+cover: /images/projects/factory-digital-twin-shot-1
+heroAlt: "The cell: infeed and outfeed conveyors, the arm inside its red protective zone, the CNC machining centre, and the lockout station with its training board"
 order: 6
 ---
 
@@ -18,14 +21,6 @@ Manufacturers get pitched digital twins that are really 3D models with a dashboa
 
 One cell. Parts arrive on an infeed conveyor and pass a sensor gate, a six-axis arm moves each one to an outfeed conveyor, and a CNC machining centre stands alongside with telemetry replayed from the public AI4I 2020 predictive-maintenance dataset. The same scene runs all three use cases.
 
-<figure class="shot-figure">
-  <picture>
-    <source type="image/avif" srcset="/images/projects/factory-digital-twin-shot-1-800.avif 800w, /images/projects/factory-digital-twin-shot-1-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 760px" />
-    <source type="image/webp" srcset="/images/projects/factory-digital-twin-shot-1-800.webp 800w, /images/projects/factory-digital-twin-shot-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 760px" />
-    <img src="/images/projects/factory-digital-twin-shot-1-800.webp" alt="The cell: infeed and outfeed conveyors, the arm inside its red protective zone, the CNC machining centre, and the lockout station with its training board" loading="lazy" width="1600" height="900" />
-  </picture>
-  <figcaption>The whole cell. Every drive, sensor and joint publishes its state as a signal.</figcaption>
-</figure>
 
 ## One rule holds it together
 

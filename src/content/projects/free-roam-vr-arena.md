@@ -7,6 +7,8 @@ stack: [Unity 6, C#, Photon Fusion 2, OpenXR, Meta Quest 3S, AR Foundation, Supa
 summary: Free-roam VR shooter for location-based entertainment venues - up to 8 players share one printed floor mat on standalone Quest, with the venue operator's PC as the authoritative host.
 outcome: The printed mat is the coordinate system - each headset calibrates to it, so nothing spatial is networked and Fusion replicates only poses already in a shared frame.
 availability: In development ahead of a first venue deployment in Hyderabad. Operator-run - not publicly distributed.
+kind: Location-based VR
+coverText: The printed mat is the coordinate system
 order: 1
 ---
 

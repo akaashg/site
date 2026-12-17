@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const CAL_URL = 'https://cal.com/akaash-garg-xvijkt/hi';
 
-/* Numbering is derived from position so adding a service never desyncs the ids. */
 const services = [
   {
     name: 'Systems architecture & design',
@@ -120,108 +119,107 @@ const faqs = [
   title="What I do"
   description="What Akaash Garg is hired to own: real-time and distributed system design, PostgreSQL and Node backends, authoritative multiplayer, performance optimization, and Unity VR and AR development - full-time or part-time contract, remote."
 >
-  <section class="mx-auto max-w-5xl px-6 py-16 sm:py-24">
-    <div class="space-y-6 scroll-reveal" data-animate>
-      <p class="font-mono text-xs uppercase tracking-[0.28em] text-signal">What I do</p>
-      <h1 class="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight text-paper sm:text-5xl">
-        What I am hired to own.
-      </h1>
-      <p class="max-w-prose text-base leading-8 text-muted sm:text-lg">
-        I take on the work that decides whether a real-time product launches: who owns state and what
-        crosses the wire, a data layer that holds up when the network does not, and clients that stay
-        inside their budget. I write the architecture and then build it — hands-on, every day, in your
-        repo and your process. Six areas below, and four ways to work together.
+  <div class="page wrap">
+    <header class="page__top">
+      <h1>What I am hired to own</h1>
+      <p class="lede">
+        I take on the work that decides whether a real-time product launches: who owns state and what crosses the wire, a
+        data layer that holds up when the network does not, and clients that stay inside their budget. I write the
+        architecture and then build it — hands-on, every day, in your repo and your process.
       </p>
-      <div class="flex flex-wrap gap-4 pt-2">
-        <a
-          href={CAL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-full bg-signal px-6 py-3 text-sm font-semibold text-paper no-underline shadow-lg shadow-signal/15 transition hover:bg-signal-dark hover:text-paper"
-        >
-          Book an intro call
-        </a>
-        <a
-          href="/contact/#brief"
-          class="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-paper no-underline transition hover:border-signal"
-        >
-          Send a role description
-        </a>
+      <div class="acts">
+        <a class="btn btn--accent" href={CAL_URL} target="_blank" rel="noopener noreferrer">Book an intro call</a>
+        <a class="btn" href="/contact/#brief">Send a role description</a>
       </div>
-    </div>
+    </header>
 
-    <div class="mt-16 grid gap-6 md:grid-cols-2">
-      {services.map((service, index) => (
-        <article class="glass-card flex flex-col p-6 scroll-reveal" data-animate data-animate-delay={index * 80}>
-          <p class="font-mono text-xs tracking-[0.3em] text-signal">{String(index + 1).padStart(2, '0')}</p>
-          <h2 class="mt-4 text-xl font-semibold text-paper">{service.name}</h2>
-          <p class="mt-3 text-base leading-7 text-paper">{service.lead}</p>
-          <p class="mt-3 flex-1 text-sm leading-7 text-muted">{service.detail}</p>
-          <p class="mt-5 border-t border-white/10 pt-4 font-mono text-xs leading-6 uppercase tracking-[0.14em] text-signal">
-            {service.proof}
-          </p>
-        </article>
-      ))}
-    </div>
+    <section class="block" aria-labelledby="areas-h">
+      <h2 id="areas-h" class="rise"><span>Six areas of work</span></h2>
+      <div class="ruled">
+        {services.map((service) => (
+          <article class="row">
+            <h3>{service.name}</h3>
+            <div>
+              <p><strong>{service.lead}</strong></p>
+              <p class="soft">{service.detail}</p>
+              <p class="proofline">{service.proof}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
 
-    <div class="mt-16 scroll-reveal" data-animate>
-      <h2 class="text-2xl font-semibold text-paper">How I work with your team</h2>
-      <div class="mt-6 grid gap-4 md:grid-cols-3">
+    <section class="block" aria-labelledby="ways-h">
+      <h2 id="ways-h" class="rise"><span>Four ways to work together</span></h2>
+      <div class="ruled">
         {engagements.map((item) => (
-          <div class="panel flex flex-col p-6">
-            <h3 class="text-base font-semibold text-paper">{item.name}</h3>
-            <p class="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-signal">{item.best}</p>
-            <p class="mt-4 text-sm leading-7 text-muted">{item.shape}</p>
+          <div class="row">
+            <h3>{item.name}</h3>
+            <div>
+              <p><strong>{item.best}</strong></p>
+              <p class="soft">{item.shape}</p>
+            </div>
           </div>
         ))}
       </div>
-      <p class="mt-6 max-w-prose text-sm leading-7 text-muted">
-        Rate depends on the commitment level, the expected length, and the overlap hours you need.
-        Bring those to the first call and you get a figure on that call — not a range that moves later.
+      <p class="lede rate">
+        Rate depends on the commitment level, the expected length, and the overlap hours you need. Bring those to the
+        first call and you get a figure on that call — not a range that moves later.
       </p>
-    </div>
+    </section>
 
-    <div class="mt-16 glass-card p-8 scroll-reveal" data-animate>
-      <h2 class="text-2xl font-semibold text-paper">Domains I have shipped in</h2>
-      <ul class="mt-6 flex flex-wrap gap-3" aria-label="Domains shipped in">
-        {domains.map((item) => <li class="tag">{item}</li>)}
+    <section class="block" aria-labelledby="domains-h">
+      <h2 id="domains-h" class="rise"><span>Domains I have shipped in</span></h2>
+      <ul class="domains">
+        {domains.map((item) => <li>{item}</li>)}
       </ul>
-    </div>
+    </section>
 
-    <div class="mt-16 scroll-reveal" data-animate>
-      <h2 class="text-2xl font-semibold text-paper">Common questions</h2>
-      <dl class="mt-6 space-y-4">
+    <section class="block" aria-labelledby="faq-h">
+      <h2 id="faq-h" class="rise"><span>Common questions</span></h2>
+      <div class="ruled faq">
         {faqs.map((faq) => (
-          <div class="panel p-6">
-            <dt class="text-base font-semibold text-paper">{faq.q}</dt>
-            <dd class="mt-3 text-sm leading-7 text-muted">{faq.a}</dd>
-          </div>
+          <details>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
         ))}
-      </dl>
-    </div>
-
-    <div class="mt-16 glass-card p-8 text-center scroll-reveal" data-animate>
-      <h2 class="text-2xl font-semibold text-paper">Looking at a role?</h2>
-      <p class="mx-auto mt-4 max-w-prose text-base leading-8 text-muted">
-        Send the role description, the stack, and the overlap hours you need. If I am not the right fit,
-        I will say so on the first call rather than three weeks in.
-      </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <a
-          href={CAL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-full bg-signal px-6 py-3 text-sm font-semibold text-paper no-underline shadow-lg shadow-signal/15 transition hover:bg-signal-dark hover:text-paper"
-        >
-          Book an intro call
-        </a>
-        <a
-          href="/projects/"
-          class="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-paper no-underline transition hover:border-signal"
-        >
-          See the case studies
-        </a>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="callout" aria-labelledby="role-h">
+      <div class="dark-band">
+        <h2 id="role-h" class="rise"><span>Looking at a role?</span></h2>
+        <p>
+          Send the role description, the stack, and the overlap hours you need. If I am not the right fit, I will say so
+          on the first call rather than three weeks in.
+        </p>
+        <div class="acts">
+          <a class="btn btn--accent" href={CAL_URL} target="_blank" rel="noopener noreferrer">Book an intro call</a>
+          <a class="btn" href="/projects/">See the projects</a>
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .proofline {
+    padding-left: 16px;
+    border-left: 6px solid var(--accent);
+    font-weight: 600;
+  }
+
+  .rate {
+    margin-top: 28px;
+  }
+
+  .domains {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px 40px;
+    margin-top: 28px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+</style>

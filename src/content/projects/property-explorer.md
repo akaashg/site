@@ -7,6 +7,8 @@ stack: [TypeScript, Node.js, Hono, PostgreSQL, Supabase, Drizzle ORM, Next.js, R
 summary: The cloud platform behind an Unreal Engine 5 property sales gallery - inventory and pricing, a kiosk and VR device fleet, and sales-partner journeys, with tenancy enforced by PostgreSQL itself.
 outcome: Seven delivery phases complete, from foundations to CRM and WhatsApp integrations. 336 automated tests plus Playwright and accessibility journeys across four web apps and a device simulator.
 availability: Client platform in pre-launch. Not publicly available.
+kind: Multi-tenant platform
+coverText: Tenancy enforced by PostgreSQL
 order: 2
 ---
 

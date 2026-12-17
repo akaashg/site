@@ -9,6 +9,8 @@ outcome: Live on Google Play with 1K+ downloads. Rebuilt on Unity 6.2 to stay cu
 liveUrl: https://play.google.com/store/apps/details?id=com.AkaashGarg.Faster
 liveLabel: Get it on Google Play
 availability: Live on Google Play. Rated 3+. Last updated December 2025.
+kind: Android game
+cover: /images/projects/rush-hour-drive-faster-shot-1
 order: 14
 ---
 

@@ -6,6 +6,8 @@ timeframe: AI and Games Jam 2021
 stack: [Unity, Goal-Oriented Action Planning, Behavior Trees, Finite State Machines, Blender]
 summary: AI-driven RPG vertical slice with ten NPC types whose goals and behaviours react to changing game events.
 outcome: Built an extensible NPC system intended to scale beyond the jam prototype.
+kind: Game jam, AI
+cover: /images/projects/bachelors-night-out-shot-2
 order: 18
 ---
 

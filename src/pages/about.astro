@@ -47,254 +47,190 @@ const stackGroups = [
   title="About"
   description="Akaash Garg — full-stack systems architect. 17+ years designing real-time distributed systems: authoritative multiplayer, offline-first data pipelines, PostgreSQL and Node backends, and clients that hold a 13.9ms frame budget."
 >
-  <section class="mx-auto max-w-5xl px-6 py-16 sm:py-24">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center lg:gap-12">
-      <div class="space-y-8">
-        <div class="space-y-4">
-          <p class="font-mono text-xs uppercase tracking-[0.28em] text-signal">About</p>
-          <h1 class="text-4xl font-semibold leading-[1.05] tracking-tight text-paper sm:text-5xl">
-            Full-stack systems architect for real-time and distributed products.
-          </h1>
-        </div>
-        <p class="max-w-prose text-base leading-8 text-muted sm:text-lg">
-          I design and ship the whole stack of a real-time product: the authoritative server that owns
-          state, the data layer and APIs behind it, and the client that has to render all of it inside a
-          frame budget. 17+ years in software — a decade of full-stack web and product delivery, then six
-          years against the tightest real-time constraint in commercial software: standalone headsets at
-          72fps, a 13.9ms budget per frame.
+  <div class="page wrap">
+    <header class="intro">
+      <div>
+        <h1>Full-stack systems architect for real-time and distributed products.</h1>
+        <p class="lede">
+          I design and ship the whole stack of a real-time product: the authoritative server that owns state, the data
+          layer and APIs behind it, and the client that has to render all of it inside a frame budget. 17+ years in
+          software — a decade of full-stack web and product delivery, then six years against the tightest real-time
+          constraint in commercial software: standalone headsets at 72fps, a 13.9ms budget per frame.
         </p>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">
-          <span class="flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-signal" aria-hidden="true"></span>
-            Available for contract work — hands-on, remote
-          </span>
-          <span>Hyderabad, India (IST) · Remote worldwide</span>
+        <div class="acts">
+          <a class="btn btn--accent" href="/contact/">Contact me</a>
+          <a class="btn" href="/Akaash-Garg-Systems-Architect-Resume.pdf" download>Download résumé (PDF)</a>
         </div>
       </div>
+      <div class="portrait">
+        <img
+          src="/images/profile-picture/akaash-garg-portrait-280.webp"
+          srcset="
+            /images/profile-picture/akaash-garg-portrait-280.webp 280w,
+            /images/profile-picture/akaash-garg-portrait-560.webp 560w
+          "
+          sizes="360px"
+          width="560"
+          height="846"
+          alt="Akaash Garg, full-stack systems architect, standing with his arms folded"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+    </header>
 
-      <figure class="relative mx-auto w-full max-w-[300px] lg:mx-0">
-        <div class="portrait-frame">
-          <img
-            src="/images/profile-picture/akaash-garg-portrait-280.webp"
-            srcset="
-              /images/profile-picture/akaash-garg-portrait-280.webp 280w,
-              /images/profile-picture/akaash-garg-portrait-560.webp 560w
-            "
-            sizes="300px"
-            width="280"
-            height="448"
-            alt="Akaash Garg, full-stack systems architect, standing with his arms folded"
-            class="portrait-image"
-            decoding="async"
-            fetchpriority="high"
-          />
-          <figcaption class="portrait-hud" aria-hidden="true">
-            <span>Akaash Garg</span>
-            <span>Hyderabad · IST</span>
-          </figcaption>
-        </div>
-        <div class="pointer-events-none absolute -bottom-6 -left-6 hidden h-24 w-24 rounded-full bg-signal/15 blur-3xl md:block" aria-hidden="true"></div>
-      </figure>
-    </div>
+    <dl class="facts about__facts">
+      <div><dt>Experience</dt><dd>17+ years, full-stack web and product, then real-time systems</dd></div>
+      <div><dt>Products shipped</dt><dd>65+, of which 50+ web and mobile and 15+ XR applications</dd></div>
+      <div><dt>Teams led</dt><dd>Up to 8. Founded a studio; now a 6-person delivery team</dd></div>
+      <div><dt>Available</dt><dd>For contract work, hands-on and remote, from Hyderabad, India (IST)</dd></div>
+    </dl>
 
-    <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      {[
-        { label: 'Experience', value: '17+ years', detail: 'Full-stack web and product, then real-time systems' },
-        { label: 'Products shipped', value: '65+', detail: '50+ web and mobile, 15+ XR applications' },
-        { label: 'Teams led', value: 'Up to 8', detail: 'Founded a studio; now a 6-person delivery team' },
-      ].map((item) => (
-        <div class="panel flex flex-col p-5">
-          <p class="text-xs uppercase tracking-[0.28em] text-muted">{item.label}</p>
-          <p class="mt-3 text-2xl font-semibold text-paper">{item.value}</p>
-          <p class="mt-2 text-sm leading-6 text-muted">{item.detail}</p>
-        </div>
-      ))}
-
-      <a
-        href="/Akaash-Garg-Systems-Architect-Resume.pdf"
-        download
-        class="flex flex-col rounded-[2rem] border border-signal/40 bg-signal/10 p-5 no-underline transition hover:border-signal hover:bg-signal/20"
-      >
-        <p class="text-xs uppercase tracking-[0.28em] text-signal">Résumé</p>
-        <p class="mt-3 flex items-center gap-2 text-2xl font-semibold text-paper">
-          Download
-          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12" />
-            <path d="m7 12 5 5 5-5" />
-            <path d="M5 21h14" />
-          </svg>
-        </p>
-        <p class="mt-2 text-sm leading-6 text-muted">PDF · full experience and stack</p>
-      </a>
-    </div>
-
-    <div class="mt-12 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
-      <div class="space-y-6">
-        <h2 class="text-2xl font-semibold text-paper">What I do</h2>
-        <ul class="space-y-4 text-base leading-8 text-muted">
-          <li>
-            <strong class="font-semibold text-paper">Distributed state architecture.</strong> Deciding
-            where authority lives and what is allowed to cross the wire — server-authoritative state,
+    <section class="block" aria-labelledby="do-h">
+      <h2 id="do-h" class="rise"><span>What I do</span></h2>
+      <p class="lede">
+        I work at the level where the choices are irreversible — the coordinate frame, the authority model, the schema —
+        and then I build the thing, rather than handing over a diagram and leaving.
+      </p>
+      <div class="ruled">
+        <div class="row">
+          <h3>Distributed state architecture</h3>
+          <p>
+            Deciding where authority lives and what is allowed to cross the wire — server-authoritative state,
             client-side prediction, interpolation, and reconciliation under real latency.
-          </li>
-          <li>
-            <strong class="font-semibold text-paper">Data and backend design.</strong> PostgreSQL schema
-            design, Node and Express APIs, multi-tenant models, and offline-first ingestion that survives
-            a site with no reliable internet.
-          </li>
-          <li>
-            <strong class="font-semibold text-paper">Clients under hard constraints.</strong> Unity and C#
-            against a fixed frame budget, where an allocation per frame or one extra draw call is a
+          </p>
+        </div>
+        <div class="row">
+          <h3>Data and backend design</h3>
+          <p>
+            PostgreSQL schema design, Node and Express APIs, multi-tenant models, and offline-first ingestion that
+            survives a site with no reliable internet.
+          </p>
+        </div>
+        <div class="row">
+          <h3>Clients under hard constraints</h3>
+          <p>
+            Unity and C# against a fixed frame budget, where an allocation per frame or one extra draw call is a
             correctness problem, not a polish one.
-          </li>
-          <li>
-            <strong class="font-semibold text-paper">Delivery systems.</strong> Build pipelines, CI, edge
-            deployment, store and certification paths, and the internal tooling that lets a client
-            configure the product without me.
-          </li>
-        </ul>
-        <p class="text-base leading-8 text-muted">
-          I work at the level where the choices are irreversible — the coordinate frame, the authority
-          model, the schema — and then I build the thing, rather than handing over a diagram and leaving.
-        </p>
-      </div>
-
-      <div class="panel p-6">
-        <h3 class="text-sm uppercase tracking-[0.28em] text-signal">Core strengths</h3>
-        <ul class="mt-6 space-y-4 text-sm leading-7 text-muted">
-          <li>Real-time and distributed system design</li>
-          <li>Authoritative multiplayer and state synchronization</li>
-          <li>Backend, data modelling, and offline-first sync</li>
-          <li>Performance engineering against fixed budgets</li>
-          <li>Technical leadership and delivery ownership</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="mt-12 rounded-[2rem] border border-white/10 bg-white/5 p-8">
-      <div class="space-y-4">
-        <h2 class="text-2xl font-semibold text-paper">Why work with me</h2>
-        <p class="text-base leading-8 text-muted">
-          Most teams can build the feature. What stalls a real-time product is the architecture
-          underneath it: two clients that disagree about the world, a sync layer that loses data when the
-          network drops, a build that misses its budget and nobody can say which subsystem owns the cost.
-          That is the work I take.
-        </p>
-      </div>
-    </div>
-
-    <section class="mt-14 space-y-8">
-      <div>
-        <h2 class="text-xl font-semibold text-paper">Career</h2>
-        <ol class="mt-6 space-y-8 border-l-2 border-white/10 pl-6">
-          <li class="relative">
-            <span class="absolute -left-[29px] top-1 h-2.5 w-2.5 rounded-full bg-signal" aria-hidden="true"></span>
-            <p class="font-mono text-xs uppercase tracking-[0.26em] text-muted">Jul 2023 — Present</p>
-            <h3 class="mt-2 text-base font-semibold text-paper">Founder &amp; Lead XR Engineer, 2 Dude Studios</h3>
-            <p class="mt-2 text-sm leading-7 text-muted">Own the architecture across concurrent products: a multi-tenant sales-gallery platform for real-estate builders (tenancy enforced by Postgres RLS, a kiosk and VR device fleet), a venue-scale multiplayer arena (one authoritative host, eight standalone clients, offline-first analytics into Supabase), a factory digital twin commissioned against a soft PLC, and a Steam survival title. Lead a 6-person delivery team.</p>
-          </li>
-          <li class="relative">
-            <span class="absolute -left-[29px] top-1 h-2.5 w-2.5 rounded-full bg-white/10" aria-hidden="true"></span>
-            <p class="font-mono text-xs uppercase tracking-[0.26em] text-muted">Mar 2023 — Jul 2023</p>
-            <h3 class="mt-2 text-base font-semibold text-paper">Lead VR Developer, Witzeal Technologies</h3>
-            <p class="mt-2 text-sm leading-7 text-muted">Designed the integration between a Unity VR client and the client's existing proprietary Java backend, holding sub-100ms latency across the boundary. Shipped a multiplayer Quest extension of a 50M+ user platform in three months with zero critical post-launch defects.</p>
-          </li>
-          <li class="relative">
-            <span class="absolute -left-[29px] top-1 h-2.5 w-2.5 rounded-full bg-white/10" aria-hidden="true"></span>
-            <p class="font-mono text-xs uppercase tracking-[0.26em] text-muted">Jan 2022 — Dec 2022</p>
-            <h3 class="mt-2 text-base font-semibold text-paper">Lead Unity Developer, CodeXAR</h3>
-            <p class="mt-2 text-sm leading-7 text-muted">Led a 5-person team on a multi-user AR design-review platform: Mirror networking for geographically separated sessions, and a Draco mesh-compression pipeline that put 8K-source assets on mobile hardware in real time. The workflow cut physical sampling and travel costs by 40%.</p>
-          </li>
-          <li class="relative">
-            <span class="absolute -left-[29px] top-1 h-2.5 w-2.5 rounded-full bg-white/10" aria-hidden="true"></span>
-            <p class="font-mono text-xs uppercase tracking-[0.26em] text-muted">2009 — 2021</p>
-            <h3 class="mt-2 text-base font-semibold text-paper">Founder & Lead Developer, Cyber Cerebs</h3>
-            <p class="mt-2 text-sm leading-7 text-muted">Twelve years of full-stack delivery. Grew a digital studio from solo operation to an eight-person team and shipped 50+ products across hospitality, sports, travel, and logistics — web applications, mobile apps, and the APIs, relational schemas, and third-party integrations behind them. Owned architecture, hiring, and client delivery end to end.</p>
-          </li>
-        </ol>
-      </div>
-
-      <div>
-        <h2 class="text-xl font-semibold text-paper">Stack</h2>
-        <div class="mt-6 space-y-6">
-          {stackGroups.map((group) => (
-            <div>
-              <h3 class="font-mono text-xs uppercase tracking-[0.26em] text-muted">{group.label}</h3>
-              <ul class="mt-3 flex flex-wrap gap-2" aria-label={group.label}>
-                {group.items.map((item) => <li class="tag">{item}</li>)}
-              </ul>
-            </div>
-          ))}
+          </p>
+        </div>
+        <div class="row">
+          <h3>Delivery systems</h3>
+          <p>
+            Build pipelines, CI, edge deployment, store and certification paths, and the internal tooling that lets a
+            client configure the product without me.
+          </p>
         </div>
       </div>
     </section>
 
-    <div class="mt-14 rounded-[2rem] border border-white/10 bg-white/5 p-8">
-      <h2 class="text-2xl font-semibold text-paper">Work with me</h2>
-      <p class="mt-4 max-w-prose text-base leading-8 text-muted">
-        I work remotely, embedded in your team's repository and process, and hands-on throughout.
-        If you need someone to own the system design and then write the code, tell me what you are
-        building.
+    <section class="block" aria-labelledby="why-h">
+      <h2 id="why-h" class="rise"><span>Why work with me</span></h2>
+      <p class="lede">
+        Most teams can build the feature. What stalls a real-time product is the architecture underneath it: two clients
+        that disagree about the world, a sync layer that loses data when the network drops, a build that misses its
+        budget and nobody can say which subsystem owns the cost. That is the work I take.
       </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/contact/" class="rounded-full bg-signal px-5 py-3 text-sm font-semibold text-paper transition hover:bg-signal/90 hover:text-paper">Contact me</a>
-        <a href="mailto:akaash.garg@gmail.com" class="rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-paper transition hover:border-signal">Email directly</a>
+    </section>
+
+    <section class="block" aria-labelledby="career-h">
+      <h2 id="career-h" class="rise"><span>Career</span></h2>
+      <ol class="ruled">
+        <li class="row">
+          <div><h3>2 Dude Studios</h3><p class="soft">Jul 2023 — Present</p></div>
+          <div><p><strong>Founder &amp; Lead XR Engineer</strong></p><p>Own the architecture across concurrent products: a multi-tenant sales-gallery platform for real-estate builders (tenancy enforced by Postgres RLS, a kiosk and VR device fleet), a venue-scale multiplayer arena (one authoritative host, eight standalone clients, offline-first analytics into Supabase), a factory digital twin commissioned against a soft PLC, and a Steam survival title. Lead a 6-person delivery team.</p></div>
+        </li>
+        <li class="row">
+          <div><h3>Witzeal Technologies</h3><p class="soft">Mar 2023 — Jul 2023</p></div>
+          <div><p><strong>Lead VR Developer</strong></p><p>Designed the integration between a Unity VR client and the client's existing proprietary Java backend, holding sub-100ms latency across the boundary. Shipped a multiplayer Quest extension of a 50M+ user platform in three months with zero critical post-launch defects.</p></div>
+        </li>
+        <li class="row">
+          <div><h3>CodeXAR</h3><p class="soft">Jan 2022 — Dec 2022</p></div>
+          <div><p><strong>Lead Unity Developer</strong></p><p>Led a 5-person team on a multi-user AR design-review platform: Mirror networking for geographically separated sessions, and a Draco mesh-compression pipeline that put 8K-source assets on mobile hardware in real time. The workflow cut physical sampling and travel costs by 40%.</p></div>
+        </li>
+        <li class="row">
+          <div><h3>Cyber Cerebs</h3><p class="soft">2009 — 2021</p></div>
+          <div><p><strong>Founder & Lead Developer</strong></p><p>Twelve years of full-stack delivery. Grew a digital studio from solo operation to an eight-person team and shipped 50+ products across hospitality, sports, travel, and logistics — web applications, mobile apps, and the APIs, relational schemas, and third-party integrations behind them. Owned architecture, hiring, and client delivery end to end.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="stack-h">
+      <h2 id="stack-h" class="rise"><span>Stack</span></h2>
+      <dl class="ruled">
+        {stackGroups.map((group) => (
+          <div class="row">
+            <dt><h3>{group.label}</h3></dt>
+            <dd>{group.items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="callout" aria-labelledby="work-h">
+      <div class="dark-band">
+        <h2 id="work-h" class="rise"><span>Work with me</span></h2>
+        <p>
+          I work remotely, embedded in your team's repository and process, and hands-on throughout. If you need someone
+          to own the system design and then write the code, tell me what you are building.
+        </p>
+        <div class="acts">
+          <a class="btn btn--accent" href="/contact/">Contact me</a>
+          <a class="btn" href="mailto:akaash.garg@gmail.com">Email directly</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  /* Same slate + violet wash as the home-page orbit viewer, so the portrait
-     reads as part of the hero system rather than a pasted-in photo. The lift
-     also matters for legibility: the cutout is a black t-shirt, which would
-     disappear against the near-black page background. */
-  .portrait-frame {
-    position: relative;
-    overflow: hidden;
-    border-radius: 1.5rem;
-    border: 1px solid rgb(125 211 252 / 0.15);
-    background:
-      radial-gradient(circle at 50% 34%, rgb(51 65 85 / 0.8), rgb(5 6 13 / 0.2) 64%),
-      radial-gradient(circle at 78% 12%, rgb(124 58 237 / 0.3), transparent 52%);
-    box-shadow: 0 24px 120px rgb(124 58 237 / 0.14);
-    /* Headroom above the head; the figure bleeds off the bottom edge. */
-    padding-top: 2rem;
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 64px;
+    align-items: end;
   }
 
-  .portrait-image {
-    display: block;
+  .intro .lede {
+    margin-top: 24px;
+    font-size: 20px;
+    max-width: 60ch;
+  }
+
+  .portrait {
+    background: var(--accent);
+    padding: 28px 20px 0;
+  }
+
+  .portrait img {
     width: 100%;
+    max-width: 340px;
     height: auto;
-    /* Violet rim separates the dark silhouette from the frame. */
-    filter: drop-shadow(0 0 22px rgb(124 58 237 / 0.45));
+    /* Stop at the pockets: below them the cut-out ends in a curve. */
+    aspect-ratio: 560 / 846;
+    object-fit: cover;
+    object-position: 50% 0;
+    margin-inline: auto;
   }
 
-  /* Grounds the bottom crop so the figure fades into the frame instead of
-     ending on a hard cut. */
-  .portrait-frame::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 22%;
-    background: linear-gradient(to top, rgb(5 6 13 / 0.75), transparent);
-    pointer-events: none;
+  .about__facts {
+    margin-top: 64px;
   }
 
-  .portrait-hud {
-    position: absolute;
-    inset: auto 1rem 0.9rem;
-    z-index: 1;
-    display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
-    font: 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgb(186 230 253 / 0.7);
+  @media (max-width: 900px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .portrait img {
+      max-width: 260px;
+    }
   }
 
-  .portrait-hud span:last-child {
-    color: rgb(167 139 250 / 0.72);
+  @media (max-width: 640px) {
+    .intro .lede {
+      font-size: 18px;
+    }
   }
 </style>

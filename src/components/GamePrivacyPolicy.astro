@@ -29,24 +29,19 @@ const { game, packageId, storeUrl, email, adNetwork, familiesPolicy = false, upd
 const ads = Boolean(adNetwork);
 ---
 
-<section class="mx-auto max-w-3xl px-6 py-16 sm:py-24">
-  <p class="font-mono text-xs uppercase tracking-[0.28em] text-signal">Privacy policy</p>
-  <h1 class="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-paper sm:text-5xl">{game}</h1>
-  <p class="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-muted">
-    Last updated {updated} · <span class="normal-case tracking-normal">{packageId}</span>
-  </p>
-
-  <div class="panel mt-10 p-6 sm:p-8">
-    <h2 class="text-sm uppercase tracking-[0.28em] text-signal">In short</h2>
-    <p class="mt-4 text-base leading-8 text-paper">
+<section class="page wrap">
+  <header class="page__top">
+    <h1>{game} privacy policy</h1>
+    <p class="lede">
       {game} collects no personal information. There is no account, no sign-in, and no profile.
       {adNetwork
-        ? `The only data that leaves your device goes to ${adNetwork.name}, which serves the ads in the game.`
-        : 'Nothing about you leaves your device.'}
+        ? ` The only data that leaves your device goes to ${adNetwork.name}, which serves the ads in the game.`
+        : ' Nothing about you leaves your device.'}
     </p>
-  </div>
+    <p class="soft meta">Last updated {updated}. Package name: <code>{packageId}</code></p>
+  </header>
 
-  <div class="policy mt-12">
+  <div class="prose">
     <h2>Who this covers</h2>
     <p>
       This policy applies to the Android game <strong>{game}</strong> (<code>{packageId}</code>), published on
@@ -129,49 +124,32 @@ const ads = Boolean(adNetwork);
     </p>
   </div>
 
-  <div class="mt-12 rounded-[2rem] border border-white/10 bg-white/5 p-6 sm:p-8">
-    <h2 class="text-sm uppercase tracking-[0.28em] text-signal">Contact</h2>
-    <p class="mt-4 text-base leading-8 text-muted">
-      Questions about this policy or the game's handling of data:
-    </p>
-    <div class="mt-5 flex flex-wrap gap-3">
-      <a
-        href={`mailto:${email}`}
-        class="rounded-full bg-signal px-5 py-3 text-sm font-semibold text-paper no-underline transition hover:bg-signal-dark hover:text-paper"
-      >
-        {email}
-      </a>
-      <a
-        href={storeUrl}
-        rel="noopener noreferrer"
-        class="rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-paper no-underline transition hover:border-signal"
-      >
-        View on Google Play
-      </a>
+  <div class="prose ask">
+    <h2>Contact</h2>
+    <p>Questions about this policy or the game's handling of data:</p>
+    <div class="acts">
+      <a class="btn btn--accent" href={`mailto:${email}`}>{email}</a>
+      <a class="btn" href={storeUrl} rel="noopener noreferrer">View on Google Play</a>
     </div>
   </div>
 </section>
 
 <style>
-  /* Long-form legal copy: set the rhythm once rather than repeating utility
-     classes on forty elements. */
-  .policy h2 {
-    @apply mt-10 text-xl font-semibold text-paper;
+  .meta {
+    margin-top: 16px;
   }
 
-  .policy h2:first-child {
-    @apply mt-0;
+  .page__top + .prose {
+    margin-top: 56px;
   }
 
-  .policy p {
-    @apply mt-4 text-base leading-8 text-muted;
+  .ask {
+    margin-top: 56px;
   }
 
-  .policy code {
-    @apply rounded bg-line/60 px-1.5 py-0.5 font-mono text-sm text-paper;
-  }
-
-  .policy strong {
-    @apply font-semibold text-paper;
+  /* .prose underlines links; buttons are not text links. */
+  .ask .btn {
+    text-decoration: none;
+    font-weight: 700;
   }
 </style>

@@ -1,29 +1,171 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectIndex from '../../components/ProjectIndex.astro';
+import { FLAGSHIPS, publishedProjects } from '../../lib/projects';
 
-const allProjects = await getCollection('projects', ({ data }) => !data.draft);
-const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
+const projects = await publishedProjects();
+const others = projects.filter((project) => !FLAGSHIPS.includes(project.slug));
+const find = (slug: string) => projects.find((project) => project.slug === slug)!.data;
+
+const twin = find('factory-digital-twin');
+const arena = find('free-roam-vr-arena');
+const property = find('property-explorer');
+
+const IMG = '/images/projects';
+
+/* The four largest pieces of work. SpatialAI Homes is a live product with its
+   own site rather than a case study here, so it links out. */
+const features = [
+  {
+    name: 'Factory Digital Twin',
+    summary: twin.summary,
+    href: '/projects/factory-digital-twin/',
+    cta: 'Read the Factory Twin case study',
+    avif: `${IMG}/factory-digital-twin-shot-1-800.avif 800w, ${IMG}/factory-digital-twin-shot-1-1600.avif 1600w`,
+    src: `${IMG}/factory-digital-twin-shot-1-1600.webp`,
+    alt: 'The factory cell: two conveyors, a robot arm in its red zone and a CNC machine',
+  },
+  {
+    name: 'SpatialAI Homes',
+    summary:
+      'Our product for homebuilders. Buyers explore a project in real-time 3D on a touch table, an iPad, a VR headset or a browser link, with live availability on every home.',
+    href: 'https://spatialai.homes/us',
+    cta: 'Visit SpatialAI Homes',
+    src: '/images/spatialai/unit-search.webp',
+    alt: 'A 3D apartment building with each home coloured by availability',
+  },
+  {
+    name: 'LBE VR',
+    summary: arena.summary,
+    href: '/projects/free-roam-vr-arena/',
+    cta: 'Read the arena case study',
+    avif: `${IMG}/free-roam-vr-arena-card-800.avif 800w, ${IMG}/free-roam-vr-arena-card-1600.avif 1600w`,
+    src: `${IMG}/free-roam-vr-arena-card-1600.webp`,
+    alt: 'Plan of the arena mat: eight numbered squares facing a centre marker',
+  },
+  {
+    name: 'Property Explorer',
+    summary: property.summary,
+    href: '/projects/property-explorer/',
+    cta: 'Read the Property Explorer case study',
+    avif: `${IMG}/property-explorer-card-800.avif 800w, ${IMG}/property-explorer-card-1600.avif 1600w`,
+    src: `${IMG}/property-explorer-card-1600.webp`,
+    alt: 'System diagram: three tenants feeding one API, which drives six devices',
+  },
+];
 ---
 
 <BaseLayout
   title="Projects"
   description="Case studies in real-time and distributed systems by Akaash Garg: authoritative multiplayer, multi-tenant platform architecture, AR collaboration, and Unity games shipped to Steam and mobile."
 >
-  <section class="mx-auto max-w-5xl px-6 pt-16 pb-8 sm:pt-24">
-    <div class="space-y-5">
-      <p class="font-mono text-xs uppercase tracking-[0.3em] text-signal">Project work</p>
-      <h1 class="text-4xl font-semibold leading-[1.05] tracking-tight text-paper sm:text-5xl">Selected case studies</h1>
-      <p class="max-w-prose text-base leading-8 text-muted sm:text-lg">
-        Real-time systems built against real constraints. Each study leads with the decision the project turned on - where authority lives, what is allowed to cross the wire, what the data has to survive - and what that choice cost.
+  <div class="page wrap">
+    <header class="page__top">
+      <h1>Projects</h1>
+      <p class="lede">
+        Real-time systems built against real constraints. Each case study leads with the decision the project turned on:
+        where authority lives, what is allowed to cross the wire, what the data has to survive, and what that choice
+        cost.
       </p>
-    </div>
-  </section>
+    </header>
 
-  <section class="mx-auto max-w-5xl px-6 pb-20">
-    <div class="grid gap-6 sm:grid-cols-2">
-      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} headingLevel="h2" />)}
+    <div class="features">
+      {
+        features.map((item, i) => (
+          <article class="feature">
+            <a class="feature__shot" href={item.href} tabindex="-1" aria-hidden="true">
+              <picture>
+                {item.avif && <source type="image/avif" srcset={item.avif} sizes="(max-width: 900px) 100vw, 850px" />}
+                <img src={item.src} alt={item.alt} width="1600" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              </picture>
+            </a>
+            <div>
+              <h2 class="rise"><span>{item.name}</span></h2>
+              <p class="lede">{item.summary}</p>
+              <a class="link" href={item.href}>{item.cta}</a>
+            </div>
+          </article>
+        ))
+      }
     </div>
-  </section>
+
+    <section class="block" aria-labelledby="more-h">
+      <h2 id="more-h" class="rise"><span>Everything else</span></h2>
+      <div class="more"><ProjectIndex projects={others} /></div>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .features {
+    margin-top: 56px;
+    display: grid;
+    gap: 72px;
+  }
+
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 48px;
+    align-items: end;
+  }
+
+  .feature:nth-child(even) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .feature:nth-child(even) .feature__shot {
+    order: 2;
+  }
+
+  .feature__shot {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--dark);
+  }
+
+  .feature__shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .feature:hover img {
+    transform: scale(1.025);
+  }
+
+  .feature h2 {
+    font-size: clamp(30px, 3vw, 42px);
+  }
+
+  .feature .lede {
+    margin: 16px 0 20px;
+  }
+
+  .more {
+    margin-top: 34px;
+  }
+
+  @media (max-width: 900px) {
+    .features {
+      gap: 56px;
+      margin-top: 40px;
+    }
+
+    .feature,
+    .feature:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    .feature:nth-child(even) .feature__shot {
+      order: 0;
+    }
+
+    .feature__shot {
+      margin-inline: calc(var(--gutter) * -1);
+    }
+  }
+</style>

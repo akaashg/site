@@ -26,6 +26,21 @@ const projects = defineCollection({
     // Short status line shown next to the live link (e.g. "Delisted 2024")
     availability: z.string().optional(),
 
+    // Two or three words for the project list, e.g. "Android game"
+    kind: z.string().optional(),
+
+    // Base path of a real capture, without the -800/-1600 suffix. Omit it when
+    // nothing publishable exists and set `coverText` instead: the list then
+    // shows that line large rather than a picture pretending to be one.
+    cover: z.string().optional(),
+    // Show the whole picture on a dark ground instead of cropping (portraits)
+    coverFit: z.boolean().default(false),
+    coverText: z.string().optional(),
+
+    // Set to lead the case study with the cover, full width. Needs its own alt
+    // text. Leave the same picture out of the body copy.
+    heroAlt: z.string().optional(),
+
     // Manual sort order on the projects index (lower = higher)
     order: z.number().default(0),
 

@@ -101,6 +101,7 @@ ${caseStudies.join('\n')}
 - [Sitemap](${url('/sitemap.xml')}): every indexable route.
 - [LinkedIn](https://www.linkedin.com/in/akaashgarg/)
 - [2 Dude Studios](https://2dudestudios.com/): studio site.
+- [SpatialAI Homes](https://spatialai.homes/us): 2 Dude Studios' real-time 3D sales product for homebuilders.
 `;
 
   return new Response(body, {

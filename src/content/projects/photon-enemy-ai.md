@@ -9,6 +9,8 @@ outcome: Released at v1.0.0 with public documentation. The core assembly builds 
 liveUrl: https://2-dude-studios.github.io/Enemy-AI-Photon-Fusion-Docs/
 liveLabel: Read the documentation
 availability: Version 1.0.0 released; Unity Asset Store listing awaiting approval. Unity 6000.0 LTS or newer; Photon Fusion 2 and its FSM addon are needed only for the networked runtime.
+kind: Unity package, v1.0.0
+cover: /images/projects/photon-enemy-ai-video
 order: 3
 ---
 

@@ -9,6 +9,9 @@ outcome: Live on Google Play with 500+ downloads, actively maintained through An
 liveUrl: https://play.google.com/store/apps/details?id=com.DudeStudios.HideNSeek
 liveLabel: Get it on Google Play
 availability: Live on Google Play. Rated 3+. Last updated December 2025.
+kind: Android game
+cover: /images/projects/hide-and-seek-shot-1
+coverFit: true
 order: 15
 ---
 

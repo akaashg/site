@@ -13,23 +13,31 @@ npm run preview   # serve the built dist/ locally
 
 ## Structure
 
-- `src/pages/` — the 3 routes: home (`index.astro`), projects
-  (`projects/index.astro` + `projects/[slug].astro`), about (`about.astro`).
+- `src/pages/` — home, projects (`projects/index.astro` + `projects/[slug].astro`),
+  services, about, contact, 404 and the game privacy policies.
 - `src/content/projects/*.md` — one file per case study. Edit copy here, not
-  in the components. Frontmatter fields: `title`, `company`, `role`,
-  `timeframe`, `stack`, `summary`, `outcome`, `order`, `draft`.
+  in the components. Every field is documented in `src/content/config.ts`.
+  `cover` (a real capture) or `coverText` (a line, when none exists) is what the
+  project list shows.
 - Set `draft: true` on a project file to keep it out of the site without
   deleting it — see `multiplayer-vr-classroom.md` for an in-progress example.
-- `src/components/` — `Header`, `Footer`, `ProjectCard`, `TechTag`.
-- `src/layouts/BaseLayout.astro` — HTML shell, meta tags, skip link.
-- `src/styles/global.css` — Tailwind entry + base styles (focus states,
-  link styling, `.tag` component).
+- `src/lib/projects.ts` — project order, and which three have their own section.
+- `src/components/` — `Header`, `Footer`, `ProjectIndex`, `Analytics`,
+  `GamePrivacyPolicy`.
+- `src/layouts/BaseLayout.astro` — HTML shell, meta tags, skip link, fonts.
+- `src/styles/global.css` — shared styles; `home.css` — home page only.
+
+## Scripts
+
+Plain modules in `src/scripts/`, no libraries. `site.js` runs on every page
+(menu, progress line, headings). `home.js` loads the demos: `arena.js`,
+`twin.js`, `homes.js`, `tenancy.js`. All motion stops under
+`prefers-reduced-motion`, and pages are complete without JavaScript.
 
 ## Design tokens
 
-Colors and fonts live in `tailwind.config.mjs`: `paper`/`ink`/`muted`/`line`
-for the palette, one `signal` accent color, and two font stacks (`sans` +
-`mono`, both system fonts — zero font-loading weight).
+Colours are custom properties at the top of `src/styles/global.css`. The type is
+Overpass, self-hosted through `@fontsource-variable/*`.
 
 ## Asset generation
 
@@ -37,8 +45,8 @@ These are not part of `npm run build` — run them when their inputs change and
 commit the output.
 
 ```
-npm run generate:og          # 1200x630 social share card
-npm run generate:cards       # branded cards for projects with no screenshots
+npm run generate:og          # 1200x630 social share card (needs Chrome installed)
+npm run generate:cards       # system diagrams for projects with no screenshots
 npm run fetch:store-media    # re-pull store screenshots (Play / Steam)
 ```
 
