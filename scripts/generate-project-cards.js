@@ -88,6 +88,32 @@ function hubMotif(cx, cy) {
           <circle cx="${cx}" cy="${cy}" r="12" fill="#67e8f9" opacity="0.9"/>${bars}`;
 }
 
+/* Property Explorer: tenant-isolated orgs feeding one API that drives a device fleet. */
+function galleryMotif(cx, cy) {
+  let tenants = '';
+  [-120, 0, 120].forEach((dy, i) => {
+    const x = cx - 230;
+    const y = cy + dy;
+    tenants += `<rect x="${x - 46}" y="${y - 30}" width="92" height="60" rx="12" fill="#0b1120" stroke="#a78bfa" stroke-width="2" opacity="${0.7 + i * 0.1}"/>
+                <line x1="${x - 28}" y1="${y - 8}" x2="${x + 28}" y2="${y - 8}" stroke="#a78bfa" stroke-width="2" opacity="0.5"/>
+                <line x1="${x - 28}" y1="${y + 8}" x2="${x + 12}" y2="${y + 8}" stroke="#a78bfa" stroke-width="2" opacity="0.35"/>
+                <line x1="${x + 46}" y1="${y}" x2="${cx - 34}" y2="${cy}" stroke="#a78bfa" stroke-width="1.4" opacity="0.3"/>`;
+  });
+  let devices = '';
+  for (let i = 0; i < 6; i += 1) {
+    const a = -Math.PI / 2.6 + (i / 5) * (Math.PI / 1.3);
+    const x = cx + Math.cos(a) * 230;
+    const y = cy + Math.sin(a) * 175;
+    devices += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#67e8f9" stroke-width="1.6" opacity="0.4"/>
+                <rect x="${(x - 24).toFixed(1)}" y="${(y - 17).toFixed(1)}" width="48" height="34" rx="6" fill="#05060d" stroke="#7dd3fc" stroke-width="2.2"/>
+                <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#f0abfc"/>`;
+  }
+  return `<circle cx="${cx}" cy="${cy}" r="120" fill="none" stroke="#67e8f9" stroke-width="1.4" opacity="0.2"/>
+          ${tenants}${devices}
+          <rect x="${cx - 34}" y="${cy - 34}" width="68" height="68" rx="16" fill="#05060d" stroke="#a78bfa" stroke-width="2.6"/>
+          <circle cx="${cx}" cy="${cy}" r="12" fill="#67e8f9" opacity="0.9"/>`;
+}
+
 /* Big Cash Poker VR: VR clients reconciled against an authoritative backend. */
 function tableMotif(cx, cy) {
   let seats = '';
@@ -135,6 +161,15 @@ const CARDS = [
     motif: tableMotif,
     seed: 4103,
   },
+  {
+    slug: 'property-explorer',
+    eyebrow: 'MULTI-TENANT SALES GALLERY PLATFORM',
+    title: 'Property Explorer',
+    title2: '',
+    facts: ['Tenancy enforced by Postgres RLS', 'One API, web apps + device fleet', 'Import diff before every price change'],
+    motif: galleryMotif,
+    seed: 4104,
+  },
 ];
 
 function svgFor(card) {
@@ -176,7 +211,10 @@ function svgFor(card) {
 
 async function run() {
   await fs.mkdir(OUT_DIR, { recursive: true });
-  for (const card of CARDS) {
+  /* Pass slugs to regenerate only those cards: node scripts/generate-project-cards.js property-explorer */
+  const only = process.argv.slice(2);
+  const selected = CARDS.filter((c) => !only.length || only.includes(c.slug));
+  for (const card of selected) {
     const buffer = Buffer.from(svgFor(card));
     for (const width of [800, 1600]) {
       const base = path.join(OUT_DIR, `${card.slug}-card-${width}`);
@@ -185,7 +223,7 @@ async function run() {
     }
     console.log(`  ok ${card.slug}-card`);
   }
-  console.log(`\n${CARDS.length} project cards written to ${OUT_DIR}`);
+  console.log(`\n${selected.length} project cards written to ${OUT_DIR}`);
 }
 
 run().catch((error) => {

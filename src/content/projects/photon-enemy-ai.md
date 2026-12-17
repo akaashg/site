@@ -9,7 +9,7 @@ outcome: Released at v1.0.0 with public documentation. The core assembly builds 
 liveUrl: https://2-dude-studios.github.io/Enemy-AI-Photon-Fusion-Docs/
 liveLabel: Read the documentation
 availability: Version 1.0.0 released; Unity Asset Store listing awaiting approval. Unity 6000.0 LTS or newer; Photon Fusion 2 and its FSM addon are needed only for the networked runtime.
-order: 2
+order: 3
 ---
 
 Enemy AI written directly against a networking layer is stuck there. The valuable part is the behaviour — sensing, patrol, pursuit, attack — but the moment that behaviour holds concrete references to networked types, it only ever runs in a networked game, and every reuse becomes a port.

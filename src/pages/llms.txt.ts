@@ -14,7 +14,7 @@ import { getCollection } from 'astro:content';
 
 const SUMMARY =
   'Akaash Garg is a full-stack systems architect and the technical lead at 2 Dude Studios, ' +
-  'based in Bangalore, India and working remotely worldwide. 17+ years in software — a decade of ' +
+  'based in Hyderabad, India and working remotely worldwide. 17+ years in software — a decade of ' +
   'full-stack web and product delivery, then six years architecting real-time distributed systems: ' +
   'server-authoritative multiplayer, PostgreSQL and Node backends, offline-first data pipelines, and ' +
   'Unity clients held inside a 13.9ms frame budget on standalone headsets.';
@@ -54,7 +54,7 @@ const PAGES: Array<{ path: string; name: string; description: string }> = [
 
 const FACTS = [
   'Role: Founder and lead XR engineer, 2 Dude Studios - the 6-person studio he founded',
-  'Based in: Bangalore, India (IST) — remote worldwide, with overlap for EU and US calls',
+  'Based in: Hyderabad, India (IST) — remote worldwide, with overlap for EU and US calls',
   'Client base: India, the United States, and the United Kingdom',
   'Open to: full-time contracts (4-5 days/week), part-time contracts (2-3 days/week), permanent roles, architecture and design sprints, and fixed-scope projects',
   'Working style: hands-on individual contributor, remote, embedded in the client team repository and process',

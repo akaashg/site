@@ -6,7 +6,7 @@ timeframe: Portfolio project
 stack: [Unity, Three.js, WebXR, ARCore, ARKit, Node.js, Django, PostgreSQL]
 summary: Augmented visualization system for exploring 3D graphs, heatmaps, and interactive dashboards in spatial context.
 outcome: Brings real-time visual data into an immersive AR workflow.
-order: 8
+order: 10
 draft: true
 ---
 

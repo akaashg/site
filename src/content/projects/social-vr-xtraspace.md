@@ -6,7 +6,7 @@ timeframe: Portfolio project
 stack: [Unity, XR Interaction Toolkit, Photon PUN 2, Photon Voice, OpenXR, Oculus SDK, SteamVR]
 summary: Social VR platform for avatar-based meetups, events, and collaboration with spatial audio and interactive 3D environments.
 outcome: Creates a shared, inclusive virtual space for personal and professional connection.
-order: 10
+order: 12
 draft: true
 ---
 

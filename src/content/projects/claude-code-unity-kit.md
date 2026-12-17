@@ -9,7 +9,7 @@ outcome: Published MIT at v0.2.0. The decision the rest rests on - "not checked"
 liveUrl: https://github.com/akaashg/claude-code-unity-kit
 liveLabel: View on GitHub
 availability: MIT licensed, v0.2.0, installable from a public marketplace. Requires Claude Code and Unity 6.
-order: 3
+order: 4
 ---
 
 An agent will tell you it is done. The Console will be red, a `.meta` file will have lost its GUID, and the prefab that referenced it will be quietly broken — and the turn still ends with "done".
