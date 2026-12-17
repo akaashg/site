@@ -29,7 +29,7 @@ const buyers = [...'ABAABABA'];
 /* Each line of work, and where to see it. `open` is a project in the list below. */
 const proof = [
   { name: 'Multiplayer and real-time state', links: [{ label: 'VR arena', href: '#arena' }, { label: 'Photon Enemy AI', open: 'photon-enemy-ai' }] },
-  { name: 'Backend and multi-tenant platforms', links: [{ label: 'Property Explorer', href: '#property' }, { label: 'xrapp.dev', open: 'xrapp-dev' }] },
+  { name: 'Backend and multi-tenant platforms', links: [{ label: 'Property Explorer', href: '#property' }] },
   { name: 'Digital twins and simulation', links: [{ label: 'Factory Digital Twin', href: '#twin' }, { label: 'SpatialAI Homes', href: '#homes' }] },
   { name: 'VR and AR applications', links: [{ label: 'CollaboratAR', open: 'ar-design-review-platform' }, { label: 'Big Cash Poker VR', open: 'big-cash-poker-vr' }] },
   { name: 'Guardrails for AI coding agents', links: [{ label: 'Unity Kit', open: 'claude-code-unity-kit' }] },
@@ -92,7 +92,7 @@ const proof = [
             <button class="btn" type="button" id="turn-r">Turn right</button>
           </div>
         </div>
-        <p class="arena__more"><a class="link" href="/projects/free-roam-vr-arena/">Read the arena case study</a></p>
+        <p class="arena__more"><a class="link" href="/projects/free-roam-vr-arena/">Read the arena case study</a><a class="link" href="/projects/free-roam-vr-arena/#watch">Watch the two-minute demo</a></p>
       </div>
       <svg
         class="mat"
@@ -240,12 +240,12 @@ const proof = [
       <div>
         <h2 id="px-h" class="rise"><span>Rival agencies share one database</span></h2>
         <p class="lede">
-          Property Explorer is a separate platform, built for a client: the cloud side of an Unreal Engine 5 sales
-          gallery. A dozen agencies sell the same towers, and none may see another’s buyers.
+          Property Explorer is the platform behind SpatialAI Homes. A dozen agencies can sell the same towers, and none may
+          see another’s buyers.
         </p>
         <p class="lede">
-          PostgreSQL enforces that on every row, so the rule doesn’t depend on each query remembering it. The platform
-          has 336 automated tests and is in pre-launch.
+          PostgreSQL enforces that on every row, so the rule doesn’t depend on each query remembering it. It has 336
+          automated tests.
         </p>
         <a class="link" href="/projects/property-explorer/">Read the Property Explorer case study</a>
       </div>

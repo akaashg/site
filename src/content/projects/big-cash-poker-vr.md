@@ -58,4 +58,4 @@ It shipped 25% inside the baseline estimate with no critical post-launch defects
 
 Launched publicly, then retired by the client after launch — a business decision about the VR market rather than a technical one, and the honest end to the story.
 
-The reusable part was the boundary itself. Treating the headset as a view over an authority that already exists, and splitting state by whether it is contestable, is the same shape I now use for [instructor-led training sessions](/projects/xrapp-dev/) and for a [venue-hosted VR arena](/projects/free-roam-vr-arena/) — different domains, same question answered the same way.
+The reusable part was the boundary itself. Treating the headset as a view over an authority that already exists, and splitting state by whether it is contestable, is the same shape I now use for a [venue-hosted VR arena](/projects/free-roam-vr-arena/) — a different domain, the same question answered the same way.

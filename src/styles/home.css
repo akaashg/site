@@ -28,7 +28,7 @@
 .arena .acts{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;max-width:340px}
 .arena .acts > :first-child{grid-column:1/-1}
 .arena .btn{padding-inline:12px}
-.arena__more{margin-top:28px}
+.arena__more{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 28px}
 .mat{width:100%;height:auto;display:block;overflow:visible;user-select:none;-webkit-user-select:none}
 .mat text{font-family:"Overpass Variable",sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central}
 .grab{cursor:grab;touch-action:none;outline:none}

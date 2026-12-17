@@ -18,6 +18,9 @@
 /projects/vr-simulation-toolkit/ /projects/  301
 /projects/social-vr-xtraspace/   /projects/  301
 
+# Taken down for now at the owner's request. 302 rather than 301: it may return.
+/projects/xrapp-dev/             /projects/  302
+
 # The resume was renamed when the positioning changed, and the old file is
 # gone rather than left to contradict the site. A static asset would win over
 # this rule, so the rename only works because the old PDF was deleted.

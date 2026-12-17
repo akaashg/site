@@ -4,9 +4,11 @@ company: 2 Dude Studios
 role: Systems architect and lead engineer
 timeframe: Nov 2026 - Present
 stack: [TypeScript, Node.js, Hono, PostgreSQL, Supabase, Drizzle ORM, Next.js, React, Zod, OpenAPI, WebSockets, pg-boss, Google Cloud Run, Cloudflare R2, OpenTofu, Vertex AI, Unreal Engine 5]
-summary: The cloud platform behind an Unreal Engine 5 property sales gallery - inventory and pricing, a kiosk and VR device fleet, and sales-partner journeys, with tenancy enforced by PostgreSQL itself.
+summary: "The cloud platform behind SpatialAI Homes, our Unreal Engine 5 sales gallery: inventory and pricing, a kiosk and VR device fleet, and sales partners, with tenancy enforced by PostgreSQL itself."
 outcome: Seven delivery phases complete, from foundations to CRM and WhatsApp integrations. 336 automated tests plus Playwright and accessibility journeys across four web apps and a device simulator.
-availability: Client platform in pre-launch. Not publicly available.
+liveUrl: https://spatialai.homes/us
+liveLabel: Visit SpatialAI Homes
+availability: Part of SpatialAI Homes, by 2 Dude Studios.
 kind: Multi-tenant platform
 coverText: Tenancy enforced by PostgreSQL
 order: 2
@@ -14,7 +16,7 @@ order: 2
 
 A real-estate builder sells apartments from a sales lounge. The 3D walkthrough on the kiosk, the touch table, the iPad and the VR headset has to show tonight's price and availability, not last week's. A dozen agencies sell the same towers and must never see each other's buyers. And when the builder sends a new price sheet on Friday evening, someone has to know exactly which units it changes before anything goes live.
 
-The Unreal Engine 5 app was the easy part to picture. Property Explorer is the platform that turns it from a standalone demo into a managed sales gallery.
+The Unreal Engine 5 app was the easy part to picture. Property Explorer is the platform that turns it from a standalone demo into a managed sales gallery. It runs [SpatialAI Homes](https://spatialai.homes/us), our product for homebuilders.
 
 ## What I built
 
@@ -26,13 +28,14 @@ One API and four web front ends over PostgreSQL, plus the contract the Unreal ap
 - public **buyer share pages**
 - a **device API and realtime gateway** for the kiosk, iPad and VR fleet
 
-<figure class="shot-figure">
-  <picture>
-    <source type="image/avif" srcset="/images/projects/property-explorer-card-800.avif 800w, /images/projects/property-explorer-card-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 760px" />
-    <source type="image/webp" srcset="/images/projects/property-explorer-card-800.webp 800w, /images/projects/property-explorer-card-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 760px" />
-    <img src="/images/projects/property-explorer-card-800.webp" alt="System diagram: three tenant organisations on the left feeding one central API, which fans out to six devices on the right" loading="lazy" width="1600" height="900" />
-  </picture>
-  <figcaption>Client platform in pre-launch. This shows the architecture rather than the product UI.</figcaption>
+<figure class="clip" id="watch">
+  <button type="button" class="yt" data-youtube="2_o79GtI284" aria-label="Play: How builders can show a property that isn't built yet">
+    <img src="/images/spatialai/unit-626.webp" alt="A 3D apartment building with one unit selected and its size, price and availability shown beside it" loading="lazy" width="1600" height="788" />
+    <span class="yt-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+    </span>
+  </button>
+  <figcaption>Product demo, just under six minutes. Nothing loads from YouTube until you press play.</figcaption>
 </figure>
 
 ## The database enforces tenancy, not the code
@@ -65,4 +68,4 @@ Zod schemas are the single source of truth. They generate the OpenAPI spec and a
 
 ## Status
 
-Seven phases complete: foundations, sales partners, devices and fleet, the requirements portal, analytics, the agent journey, and integrations with CRM, WhatsApp verification, calendar booking and signed webhooks. Infrastructure is defined in OpenTofu on Google Cloud Run, with a billing guard. The platform is in pre-launch.
+Seven phases complete: foundations, sales partners, devices and fleet, the requirements portal, analytics, the agent journey, and integrations with CRM, WhatsApp verification, calendar booking and signed webhooks. Infrastructure is defined in OpenTofu on Google Cloud Run, with a billing guard.

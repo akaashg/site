@@ -9,6 +9,7 @@ outcome: A nine-table PostgreSQL model behind a Next.js admin, Stripe billing sc
 kind: VR training platform
 coverText: The organisation is the tenant
 order: 9
+draft: true
 ---
 
 An organisation buys a training module once, assigns it to forty people, and each of those people attempts it several times over two years — failing, retrying, passing, then re-certifying. Staff leave. Modules get retired from the catalogue. Eighteen months later a compliance auditor asks who was certified on what, on which date, under which version.

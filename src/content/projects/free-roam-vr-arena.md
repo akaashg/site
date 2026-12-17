@@ -20,13 +20,18 @@ A free-roam multiplayer VR shooter for location-based entertainment venues. Up t
 
 Two modes ship — team versus team, and a wave mode where the squad fights networked AI. Everything is networked with Photon Fusion 2 in host mode, and the operator PC is that host: the only state authority in the session. The headsets own nothing. Each one streams its rig pose as network input and requests changes by RPC, so every hit, score and state change is decided in one place.
 
-<figure class="shot-figure">
-  <picture>
-    <source type="image/avif" srcset="/images/projects/free-roam-vr-arena-card-800.avif 800w, /images/projects/free-roam-vr-arena-card-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 760px" />
-    <source type="image/webp" srcset="/images/projects/free-roam-vr-arena-card-800.webp 800w, /images/projects/free-roam-vr-arena-card-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 760px" />
-    <img src="/images/projects/free-roam-vr-arena-card-800.webp" alt="System diagram of a free-roam VR arena: eight co-located player squares in two facing rows, each sighting a calibration marker at the centre of a tracked floor mat" loading="lazy" width="1600" height="900" />
-  </picture>
-  <figcaption>Operator-run arena software with no public build to capture, so this is a schematic of a co-located session rather than a screenshot.</figcaption>
+<figure class="clip" id="watch">
+  <button type="button" class="yt" data-youtube="Ryg4ElPR9UY" aria-label="Play: Run your entire VR arena from one dashboard">
+    <picture>
+      <source type="image/avif" srcset="/images/projects/free-roam-vr-arena-card-800.avif 800w, /images/projects/free-roam-vr-arena-card-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 760px" />
+      <source type="image/webp" srcset="/images/projects/free-roam-vr-arena-card-800.webp 800w, /images/projects/free-roam-vr-arena-card-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 760px" />
+      <img src="/images/projects/free-roam-vr-arena-card-800.webp" alt="Plan of the arena mat: eight numbered squares in two facing rows, each sighting the marker at the centre" loading="lazy" width="1600" height="900" />
+    </picture>
+    <span class="yt-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+    </span>
+  </button>
+  <figcaption>Two-minute demo: the admin, operator and player sides of the arena. Nothing loads from YouTube until you press play.</figcaption>
 </figure>
 
 ## The mat is the coordinate system

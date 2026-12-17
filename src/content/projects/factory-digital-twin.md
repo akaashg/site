@@ -8,7 +8,7 @@ summary: A Unity 6 digital twin of one production cell that proves three things 
 outcome: A ten-test commissioning suite catches a planted interlock bug 1.4 seconds into its first test; the fixed program passes 10 of 10 tests and 68 of 68 checks.
 liveUrl: https://github.com/2-Dude-Studios/factory-twin-starter
 liveLabel: View on GitHub
-availability: Open source under MIT. Fire-safety training in VR is being built now.
+availability: Open source under MIT. The Meta Quest training app is in store review.
 kind: Factory digital twin
 cover: /images/projects/factory-digital-twin-shot-1
 heroAlt: "The cell: infeed and outfeed conveyors, the arm inside its red protective zone, the CNC machining centre, and the lockout station with its training board"
@@ -105,9 +105,62 @@ It runs on the desktop or on a Quest 3 over Link, where the isolator, padlock, t
 
 ## Watch it
 
-- [Part 1 — Predictive maintenance](https://youtu.be/elzFxAVOdHU): the warning, and what happens if it is ignored.
-- [Part 2 — Virtual commissioning](https://youtu.be/KSvkD8MWyJQ): the soft PLC runs the cell, and the suite catches the planted bug.
-- [Part 3 — Training and safety in VR](https://youtu.be/Tp4IIKecFys): the protective zone and the lockout steps on a Quest 3.
+<div class="shot-grid" id="watch">
+  <figure class="clip">
+    <button type="button" class="yt" data-youtube="elzFxAVOdHU" aria-label="Play: Predictive maintenance demo">
+      <picture>
+        <source type="image/avif" srcset="/images/projects/factory-digital-twin-shot-2-800.avif 800w, /images/projects/factory-digital-twin-shot-2-1600.avif 1600w" sizes="(max-width: 640px) 100vw, 440px" />
+        <source type="image/webp" srcset="/images/projects/factory-digital-twin-shot-2-800.webp 800w, /images/projects/factory-digital-twin-shot-2-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 440px" />
+        <img src="/images/projects/factory-digital-twin-shot-2-800.webp" alt="The CNC glows amber while the dashboard shows 85% failure risk" loading="lazy" width="1600" height="900" />
+      </picture>
+      <span class="yt-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+    </button>
+    <figcaption>Part 1, predictive maintenance: the warning, and what happens if it is ignored.</figcaption>
+  </figure>
+  <figure class="clip">
+    <button type="button" class="yt" data-youtube="KSvkD8MWyJQ" aria-label="Play: Virtual commissioning demo">
+      <picture>
+        <source type="image/avif" srcset="/images/projects/factory-digital-twin-shot-4-800.avif 800w, /images/projects/factory-digital-twin-shot-4-1600.avif 1600w" sizes="(max-width: 640px) 100vw, 440px" />
+        <source type="image/webp" srcset="/images/projects/factory-digital-twin-shot-4-800.webp 800w, /images/projects/factory-digital-twin-shot-4-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 440px" />
+        <img src="/images/projects/factory-digital-twin-shot-4-800.webp" alt="Test 1 fails on the buggy program, with a part knocked off the belt" loading="lazy" width="1600" height="900" />
+      </picture>
+      <span class="yt-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+    </button>
+    <figcaption>Part 2, virtual commissioning: the soft PLC runs the cell, and the suite catches the planted bug.</figcaption>
+  </figure>
+  <figure class="clip">
+    <button type="button" class="yt" data-youtube="Tp4IIKecFys" aria-label="Play: Lockout/tagout training demo">
+      <picture>
+        <source type="image/avif" srcset="/images/projects/factory-digital-twin-shot-7-800.avif 800w, /images/projects/factory-digital-twin-shot-7-1600.avif 1600w" sizes="(max-width: 640px) 100vw, 440px" />
+        <source type="image/webp" srcset="/images/projects/factory-digital-twin-shot-7-800.webp 800w, /images/projects/factory-digital-twin-shot-7-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 440px" />
+        <img src="/images/projects/factory-digital-twin-shot-7-800.webp" alt="Headset view at the line control station beside the 14 completed lockout steps" loading="lazy" width="1600" height="900" />
+      </picture>
+      <span class="yt-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+    </button>
+    <figcaption>Part 3, training and safety in VR: the protective zone and the lockout steps on a Quest 3.</figcaption>
+  </figure>
+  <figure class="clip">
+    <button type="button" class="yt" data-youtube="IUyw8V262NQ" aria-label="Play: Factory VR Safety Training trailer">
+      <picture>
+        <source type="image/avif" srcset="/images/projects/factory-digital-twin-shot-6-800.avif 800w, /images/projects/factory-digital-twin-shot-6-1600.avif 1600w" sizes="(max-width: 640px) 100vw, 440px" />
+        <source type="image/webp" srcset="/images/projects/factory-digital-twin-shot-6-800.webp 800w, /images/projects/factory-digital-twin-shot-6-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 440px" />
+        <img src="/images/projects/factory-digital-twin-shot-6-800.webp" alt="Workers around the cell, with the warning and protective zones lit" loading="lazy" width="1600" height="900" />
+      </picture>
+      <span class="yt-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+    </button>
+    <figcaption>Factory VR Safety Training, the Meta Quest app: electrical, lockout, fire and robot-cell drills.</figcaption>
+  </figure>
+</div>
+
+<p class="shot-credit">Nothing loads from YouTube until you press play. See the <a href="https://www.youtube.com/playlist?list=PLRKxyYfU9K7U">full series on YouTube</a>.</p>
 
 ## How it is tested
 
@@ -115,4 +168,4 @@ EditMode tests cover the signal bus, topic parsing, the dataset replayer, the ce
 
 ## Status
 
-The three use cases are built and recorded. Fire-safety training in VR is in progress: fires of different classes break out across the hall, detectors raise the alarm, and the trainee picks the right extinguisher and uses it two-handed. Electrical safety and arc flash come next.
+The three use cases are built and recorded. All four safety drills are built: electrical, lockout, fire and robot cell. The Meta Quest app is in store review.
